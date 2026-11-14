@@ -12,25 +12,26 @@ import type { PathStageWithVideos } from './path-research-schema';
 
 /**
  * Fixed geometry (px) for the sequential lesson spine.
- * Desktop: left-to-right lessons with compact stage headings.
- * Mobile: top-to-bottom lessons within portrait width (~390px).
+ * Desktop and mobile both use a top-to-bottom lesson spine so long titles
+ * can wrap; stages stay compact headings above each lesson group.
  */
 export const PATH_MAP_GOAL_WIDTH = 240;
 export const PATH_MAP_GOAL_HEIGHT = 48;
-/** Compact stage heading height — stages are groupings, not large cards. */
-export const PATH_MAP_STAGE_HEIGHT = 32;
+/** Compact stage heading — up to two lines of title without ellipsis choke. */
+export const PATH_MAP_STAGE_HEIGHT = 48;
 /** Minimum stage-heading width when a stage has no lessons yet. */
 export const PATH_MAP_STAGE_MIN_WIDTH = 120;
-/** Desktop lesson node size — lessons carry visual prominence. */
-export const PATH_MAP_VIDEO_WIDTH = 176;
-export const PATH_MAP_VIDEO_HEIGHT = 80;
+/** Desktop lesson column width — full readable title measure. */
+export const PATH_MAP_VIDEO_WIDTH = 560;
+/** Lesson row height — title + channel without clipping. */
+export const PATH_MAP_VIDEO_HEIGHT = 96;
 /** Mobile lesson column width; canvas fits a 390px portrait content box with page + map padding. */
 export const PATH_MAP_MOBILE_VIDEO_WIDTH = 286;
-/** Gap between lessons inside a stage (desktop). */
+/** @deprecated Horizontal gap unused on the vertical spine; kept for older tests. */
 export const PATH_MAP_GAP_X = 16;
-/** Gap between stage groups (desktop). */
+/** Gap between stage groups along the spine. */
 export const PATH_MAP_STAGE_GROUP_GAP = 28;
-/** Vertical gap: stage heading → lessons, and between mobile lesson rows. */
+/** Vertical gap: stage heading → lessons, and between lesson rows. */
 export const PATH_MAP_GAP_Y = 12;
 export const PATH_MAP_PADDING = 20;
 export const PATH_MAP_CONNECTOR_STROKE = 1.5;
@@ -593,100 +594,14 @@ function pushLessonSpineConnector(
 }
 
 /**
- * Desktop: left-to-right sequential lesson spine with compact stage headings.
+ * Top-to-bottom sequential lesson spine with compact stage headings.
  * Goal is a quiet heading outside the canvas — no fan-out tree.
  */
-function buildDesktopLayout(args: LessonSpineLayoutArgs): PathMapLayout {
+function buildVerticalLessonSpine(
+  args: LessonSpineLayoutArgs,
+  lessonWidth: number
+): PathMapLayout {
   const { orderedStages } = args;
-  const nodes: PathMapNode[] = [];
-  const connectors: PathMapConnector[] = [];
-  const bands: PathMapStageBand[] = [];
-
-  if (orderedStages.length === 0) {
-    return {
-      width: PATH_MAP_PADDING * 2 + PATH_MAP_STAGE_MIN_WIDTH,
-      height: PATH_MAP_PADDING * 2,
-      nodes,
-      connectors,
-      bands,
-    };
-  }
-
-  const stageY = PATH_MAP_PADDING;
-  const lessonY = stageY + PATH_MAP_STAGE_HEIGHT + PATH_MAP_GAP_Y;
-  const bandPad = 8;
-  let cursorX = PATH_MAP_PADDING;
-  let previousLesson: PathMapVideoNode | null = null;
-
-  orderedStages.forEach((stage, stageIndex) => {
-    const lessonCount = stage.videos.length;
-    const groupWidth =
-      lessonCount === 0
-        ? PATH_MAP_STAGE_MIN_WIDTH
-        : lessonCount * PATH_MAP_VIDEO_WIDTH +
-          Math.max(0, lessonCount - 1) * PATH_MAP_GAP_X;
-
-    const stageRect: PathMapRect = {
-      x: cursorX,
-      y: stageY,
-      width: groupWidth,
-      height: PATH_MAP_STAGE_HEIGHT,
-    };
-    nodes.push(buildStageNode(stage, stageIndex, stageRect, args));
-
-    const bandHeight =
-      PATH_MAP_STAGE_HEIGHT +
-      PATH_MAP_GAP_Y +
-      (lessonCount > 0 ? PATH_MAP_VIDEO_HEIGHT : 0);
-    bands.push({
-      id: `band-${stage.id}`,
-      stageId: stage.id,
-      rect: {
-        x: cursorX - bandPad / 2,
-        y: stageY - bandPad / 2,
-        width: groupWidth + bandPad,
-        height: bandHeight + bandPad,
-      },
-      isCurrent: args.currentStageId === stage.id,
-      completed: args.completed.has(stage.id),
-    });
-
-    stage.videos.forEach((video, videoIndex) => {
-      const videoRect: PathMapRect = {
-        x: cursorX + videoIndex * (PATH_MAP_VIDEO_WIDTH + PATH_MAP_GAP_X),
-        y: lessonY,
-        width: PATH_MAP_VIDEO_WIDTH,
-        height: PATH_MAP_VIDEO_HEIGHT,
-      };
-      const videoNode = buildVideoNode(video, videoRect, args);
-      nodes.push(videoNode);
-      previousLesson = pushLessonSpineConnector(
-        connectors,
-        previousLesson,
-        videoNode,
-        'horizontal'
-      );
-    });
-
-    cursorX += groupWidth + PATH_MAP_STAGE_GROUP_GAP;
-  });
-
-  const width = cursorX - PATH_MAP_STAGE_GROUP_GAP + PATH_MAP_PADDING;
-  const height =
-    PATH_MAP_PADDING * 2 +
-    PATH_MAP_STAGE_HEIGHT +
-    PATH_MAP_GAP_Y +
-    PATH_MAP_VIDEO_HEIGHT;
-
-  return { width, height, nodes, connectors, bands };
-}
-
-/**
- * Mobile: top-to-bottom sequential lesson spine within portrait width.
- */
-function buildMobileLayout(args: LessonSpineLayoutArgs): PathMapLayout {
-  const { orderedStages } = args;
-  const lessonWidth = PATH_MAP_MOBILE_VIDEO_WIDTH;
   const width = PATH_MAP_PADDING * 2 + lessonWidth;
   const nodes: PathMapNode[] = [];
   const connectors: PathMapConnector[] = [];
@@ -697,7 +612,7 @@ function buildMobileLayout(args: LessonSpineLayoutArgs): PathMapLayout {
 
   if (orderedStages.length === 0) {
     return {
-      width,
+      width: Math.max(width, PATH_MAP_PADDING * 2 + PATH_MAP_STAGE_MIN_WIDTH),
       height: PATH_MAP_PADDING * 2,
       nodes,
       connectors,
@@ -757,6 +672,14 @@ function buildMobileLayout(args: LessonSpineLayoutArgs): PathMapLayout {
   );
 
   return { width, height, nodes, connectors, bands };
+}
+
+function buildDesktopLayout(args: LessonSpineLayoutArgs): PathMapLayout {
+  return buildVerticalLessonSpine(args, PATH_MAP_VIDEO_WIDTH);
+}
+
+function buildMobileLayout(args: LessonSpineLayoutArgs): PathMapLayout {
+  return buildVerticalLessonSpine(args, PATH_MAP_MOBILE_VIDEO_WIDTH);
 }
 
 /**

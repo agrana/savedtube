@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 import {
   buildPathPresentation,
   compareByPositionThenId,
-  PATH_MAP_GAP_X,
   PATH_MAP_MAX_STAGES,
   PATH_MAP_MAX_VIDEOS_PER_STAGE,
   PATH_MAP_MOBILE_VIDEO_WIDTH,
@@ -311,12 +310,12 @@ describe('path-map stable ids and deterministic layout', () => {
       const to = byId.get(connector.toNodeId);
       assert.ok(from && from.kind === 'video', connector.fromNodeId);
       assert.ok(to && to.kind === 'video', connector.toNodeId);
-      assert.equal(connector.y1, connector.y2);
-      assert.ok(connector.x1 < connector.x2);
+      assert.equal(connector.x1, connector.x2);
+      assert.ok(connector.y1 < connector.y2);
     }
   });
 
-  it('fits an ordinary three-stage desktop spine within 1280px content width', () => {
+  it('fits the desktop vertical spine within 1280px content width', () => {
     const stages = maxSizedStages().slice(0, 3);
     const presentation = buildPathPresentation({
       pathId: PATH_ID,
@@ -325,17 +324,10 @@ describe('path-map stable ids and deterministic layout', () => {
       stages,
     });
     const contentWidthAt1280 = 1280 - 64;
-    const lessonCount = stages.reduce(
-      (sum, stage) => sum + stage.videos.length,
-      0
-    );
-    const expectedWidth =
-      PATH_MAP_PADDING * 2 +
-      lessonCount * PATH_MAP_VIDEO_WIDTH +
-      (lessonCount - stages.length) * PATH_MAP_GAP_X +
-      (stages.length - 1) * PATH_MAP_STAGE_GROUP_GAP;
+    const expectedWidth = PATH_MAP_PADDING * 2 + PATH_MAP_VIDEO_WIDTH;
     assert.equal(presentation.desktop.width, expectedWidth);
     assert.ok(presentation.desktop.width <= contentWidthAt1280);
+    assert.ok(presentation.desktop.height > PATH_MAP_VIDEO_HEIGHT);
     assert.ok(
       presentation.mobile.width <=
         PATH_MAP_PADDING * 2 + PATH_MAP_MOBILE_VIDEO_WIDTH
@@ -500,7 +492,10 @@ describe('path-map empty / small / max handling', () => {
       presentation.videoCount,
       PATH_MAP_MAX_STAGES * PATH_MAP_MAX_VIDEOS_PER_STAGE
     );
-    assert.ok(presentation.desktop.width > PATH_MAP_VIDEO_WIDTH);
+    assert.equal(
+      presentation.desktop.width,
+      PATH_MAP_PADDING * 2 + PATH_MAP_VIDEO_WIDTH
+    );
     assert.ok(
       presentation.desktop.height >=
         PATH_MAP_PADDING * 2 + PATH_MAP_STAGE_HEIGHT + PATH_MAP_VIDEO_HEIGHT
@@ -509,7 +504,8 @@ describe('path-map empty / small / max handling', () => {
       presentation.desktop.connectors.length,
       PATH_MAP_MAX_STAGES * PATH_MAP_MAX_VIDEOS_PER_STAGE - 1
     );
-    assert.ok(presentation.mobile.height > presentation.desktop.height);
+    assert.equal(presentation.mobile.height, presentation.desktop.height);
+    assert.ok(presentation.mobile.width < presentation.desktop.width);
     assert.ok(
       presentation.mobile.width <=
         PATH_MAP_PADDING * 2 + PATH_MAP_MOBILE_VIDEO_WIDTH

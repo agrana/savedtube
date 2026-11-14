@@ -37,10 +37,10 @@ const FOCUS_RING =
   'studio-focus outline-none transition motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
 
 const STAGE_HEADING =
-  'absolute box-border flex items-center gap-2 overflow-hidden rounded-md px-1.5 text-left outline-none transition motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
+  'absolute box-border flex items-start gap-2 overflow-hidden rounded-md px-1.5 py-1 text-left outline-none transition motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
 
 const LESSON_BASE =
-  'absolute box-border overflow-hidden rounded-lg border px-3 py-2 text-left outline-none transition motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
+  'absolute box-border overflow-hidden rounded-lg border px-3.5 py-2.5 text-left outline-none transition motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
 
 function stageHeadingClassName(
   node: Extract<PathMapNode, { kind: 'stage' }>
@@ -319,12 +319,12 @@ function MapCanvas({
                 style={style}
                 onClick={() => onToggleStage(node.stageId)}
               >
-                <span className="shrink-0 text-[10px] font-semibold tracking-[0.04em]">
+                <span className="mt-0.5 shrink-0 text-[10px] font-semibold tracking-[0.04em]">
                   {node.position + 1}
                   {node.completed ? ' · ✓' : ''}
                   {node.isCurrent ? ' · now' : ''}
                 </span>
-                <span className="min-w-0 truncate text-xs font-medium tracking-[-0.01em]">
+                <span className="min-w-0 text-sm font-semibold leading-snug tracking-[-0.01em] line-clamp-2">
                   {node.label}
                 </span>
               </button>
@@ -353,11 +353,11 @@ function MapCanvas({
                   })
                 }
               >
-                <span className="flex items-start gap-1.5 break-words text-sm font-medium leading-snug line-clamp-2">
+                <span className="flex items-start gap-1.5 break-words text-[0.95rem] font-semibold leading-snug line-clamp-3">
                   {node.watchedCompleted ? <FinishedCheck /> : null}
                   <span className="min-w-0">{node.label}</span>
                 </span>
-                <span className="mt-1 block truncate text-xs text-ink-muted">
+                <span className="mt-1.5 block text-xs leading-snug text-ink-muted line-clamp-1">
                   {node.channelTitle || 'YouTube'}
                   {meta ? ` · ${meta}` : ''}
                 </span>
@@ -373,11 +373,11 @@ function MapCanvas({
               className={lessonClassName(node)}
               style={style}
             >
-              <span className="flex items-start gap-1.5 break-words text-sm font-medium leading-snug line-clamp-2">
+              <span className="flex items-start gap-1.5 break-words text-[0.95rem] font-semibold leading-snug line-clamp-3">
                 {node.watchedCompleted ? <FinishedCheck /> : null}
                 <span className="min-w-0">{node.label}</span>
               </span>
-              <span className="mt-1 block truncate text-xs text-ink-muted">
+              <span className="mt-1.5 block text-xs leading-snug text-ink-muted line-clamp-1">
                 {node.channelTitle || 'YouTube'}
                 {meta ? ` · ${meta}` : ''}
               </span>

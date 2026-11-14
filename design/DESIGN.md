@@ -48,7 +48,7 @@ Tailwind theme mirrors these as `paper`, `paper-2`, `ink`, `ink-muted`, `line`, 
 
 ## Layout patterns
 - Shell: sticky top bar — wordmark · Paths / New path / Playlists · account
-- Grid break: stage rail (quiet) + lesson spine (current lesson larger)
+- Grid break: vertical lesson spine (desktop + mobile); stages are compact headings above each group; lesson rows carry full title width (~560px desktop)
 - Path list: typographic rows, not card grids
 - Surfaces: `border-line` + white/paper panels; radius `rounded-md` / `rounded-lg` / `rounded-xl` only
 - Buttons: primary (`bg-ink text-paper`) / ghost (`border-line`) / danger (`danger-soft`) — see `src/lib/studio-ui.ts`

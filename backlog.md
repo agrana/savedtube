@@ -33,7 +33,7 @@ This is the canonical list of unfinished, deferred, and deliberately pending Sav
 - [ ] Consider a dedicated preferences column if background dual-use (legacy text vs structured JSON) becomes operationally awkward.
 - [ ] Map review slice 2 follow-up: human visual review of finished checkmarks + resume-at-zero vs unfinished resume on path map / watch sequence after the 2026-10-18 playback slice; celebrate cues remain out of scope.
 - [ ] Map review slice 3: restrained completion / progress celebration cues; separate implementation and human review gate.
-- [ ] Polish long desktop stage headings and cramped lesson metadata identified in slice 1 visual review (partially addressed by lit-studio type/spacing; re-check after human review).
+- [ ] Human review of vertical path-diagram spine with long real titles (post 2026-11-14 geometry change); confirm current-lesson emphasis and mobile density.
 - [ ] Explore richer path-map relationships and navigation beyond the map-first sequential lesson spine.
 - [ ] Add stronger learner controls for stage ordering and video selection.
 - [ ] Add progress summaries and a daily learning queue.

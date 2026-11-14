@@ -6,6 +6,7 @@ This file records user-visible product changes and meaningful engineering change
 
 ### Changed
 
+- Rebuilt the path diagram as a vertical lesson spine on desktop and mobile so long stage and lesson titles wrap instead of truncating inside narrow horizontal cards. Stage headings are taller; lesson rows are wider with room for title + channel.
 - Applied the lit-studio visual system across product screens: cool paper background, Syne + Source Sans 3, steel-blue accent, quiet stages with lesson-first path map hierarchy, shared `StudioShell` chrome, and restrained control motion. Auth, APIs, research, playback, dismissals, and progress behavior are unchanged. Design contract lives in `design/DESIGN.md` (see also `design/SYSTEM-SHEET.md` and `design/COMMIT-SHEET.md`).
 
 ## 2026-10-18
