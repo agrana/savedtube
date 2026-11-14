@@ -2,6 +2,12 @@
 
 This file records user-visible product changes and meaningful engineering changes. Each completed feature slice gets an entry when it is delivered. Deferred ideas and unfinished work belong in [`backlog.md`](backlog.md).
 
+## 2026-11-14
+
+### Changed
+
+- Applied the lit-studio visual system across product screens: cool paper background, Syne + Source Sans 3, steel-blue accent, quiet stages with lesson-first path map hierarchy, shared `StudioShell` chrome, and restrained control motion. Auth, APIs, research, playback, dismissals, and progress behavior are unchanged. Design contract lives in `design/DESIGN.md` (see also `design/SYSTEM-SHEET.md` and `design/COMMIT-SHEET.md`).
+
 ## 2026-10-18
 
 ### Added

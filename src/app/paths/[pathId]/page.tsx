@@ -572,36 +572,34 @@ export default function PathDetailPage() {
 
   if (sessionStatus === 'loading') {
     return (
-      <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-24 w-24 border-b-2 border-amber-200" />
+      <div className="min-h-screen bg-paper text-ink flex items-center justify-center">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-line border-t-accent" />
       </div>
     );
   }
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center px-5">
-        <div className="rounded-[2rem] border border-white/10 bg-[#10100d]/90 p-8 text-center shadow-2xl shadow-black/50">
-          <h1 className="text-2xl font-medium tracking-[-0.03em] text-stone-50 mb-4">
+      <div className="min-h-screen bg-paper text-ink flex items-center justify-center px-5">
+        <div className="rounded-xl border border-line bg-white/70 p-8 text-center shadow-sm">
+          <h1 className="text-2xl font-medium tracking-[-0.03em] text-ink mb-4">
             Access Denied
           </h1>
-          <p className="text-stone-400">Please sign in to view this path.</p>
+          <p className="text-ink-muted">Please sign in to view this path.</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#080806] text-stone-100">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(circle_at_50%_0%,rgba(245,158,11,0.16),transparent_42%),linear-gradient(180deg,rgba(255,255,255,0.045),transparent_55%)]" />
-
-      <nav className="relative z-10 border-b border-white/[0.06] bg-[#080806]/70 backdrop-blur-xl">
+    <div className="relative min-h-screen overflow-hidden bg-paper text-ink">
+      <nav className="relative z-10 border-b border-line bg-paper/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
           <div className="flex items-center gap-4">
-            <Logo size="lg" variant="white" showText={true} />
+            <Logo size="lg" variant="ink" showText={true} />
             <Link
               href="/paths"
-              className="text-sm text-stone-400 transition hover:text-stone-100"
+              className="text-sm text-ink-muted transition hover:text-ink"
             >
               ← Paths
             </Link>
@@ -610,20 +608,20 @@ export default function PathDetailPage() {
             <div className="hidden items-center gap-3 sm:flex">
               {session.user?.image && (
                 <Image
-                  className="h-8 w-8 rounded-full border border-white/10"
+                  className="h-8 w-8 rounded-full border border-line"
                   src={session.user.image}
                   alt={session.user.name || 'User'}
                   width={32}
                   height={32}
                 />
               )}
-              <span className="max-w-36 truncate text-sm font-medium text-stone-300">
+              <span className="max-w-36 truncate text-sm font-medium text-ink-muted">
                 {session.user?.name}
               </span>
             </div>
             <button
               onClick={() => signOut({ callbackUrl: '/' })}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-stone-200 transition hover:bg-white/[0.06] hover:text-stone-50"
+              className="rounded-md border border-line bg-transparent px-4 py-2 text-sm font-medium text-ink transition hover:bg-paper-2 hover:text-ink"
             >
               Sign out
             </button>
@@ -634,28 +632,28 @@ export default function PathDetailPage() {
       <main className="relative z-10 mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
         {pageState.status === 'loading' && (
           <div className="flex justify-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-200" />
+            <div className="h-10 w-10 animate-spin rounded-full border-2 border-line border-t-accent" />
           </div>
         )}
 
         {pageState.status === 'error' && (
-          <div className="rounded-[1.5rem] border border-red-300/20 bg-[#10100d]/90 px-6 py-10 text-center">
-            <h1 className="text-2xl font-medium text-red-100 mb-3">Error</h1>
-            <p className="text-red-200/80">{pageState.message}</p>
+          <div className="rounded-xl border border-danger/30 bg-white/70 px-6 py-10 text-center">
+            <h1 className="text-2xl font-medium text-danger mb-3">Error</h1>
+            <p className="text-danger">{pageState.message}</p>
           </div>
         )}
 
         {pageState.status === 'not_found' && (
-          <div className="rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 px-6 py-14 text-center">
-            <h1 className="text-2xl font-medium text-stone-100 mb-3">
+          <div className="rounded-xl border border-line bg-white/70 px-6 py-14 text-center">
+            <h1 className="text-2xl font-medium text-ink mb-3">
               Path not found
             </h1>
-            <p className="text-stone-400 mb-6">
+            <p className="text-ink-muted mb-6">
               This path does not exist or you do not have access to it.
             </p>
             <Link
               href="/paths"
-              className="inline-flex rounded-full bg-stone-100 px-5 py-2.5 text-sm font-medium text-stone-950 transition hover:bg-white"
+              className="inline-flex rounded-md bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-ink/90"
             >
               Back to paths
             </Link>
@@ -665,33 +663,33 @@ export default function PathDetailPage() {
         {pageState.status === 'ready' && (
           <>
             <section className="mb-10 max-w-3xl">
-              <p className="font-mono text-xs uppercase tracking-[0.28em] text-amber-100/70">
+              <p className="text-xs font-semibold tracking-[0.04em] text-ink-muted">
                 Learning path
               </p>
-              <h1 className="mt-4 text-4xl font-medium leading-[0.95] tracking-[-0.055em] text-stone-50 sm:text-5xl">
+              <h1 className="mt-4 text-4xl font-medium leading-[0.95] tracking-[-0.055em] text-ink sm:text-5xl">
                 {pageState.path.display_path || pageState.path.title}
               </h1>
 
-              <div className="mt-8 space-y-5 rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 p-5 sm:p-6">
+              <div className="mt-8 space-y-5 rounded-xl border border-line bg-white/70 p-5 sm:p-6">
                 <div>
-                  <h2 className="text-sm font-medium text-stone-300">
+                  <h2 className="text-sm font-medium text-ink-muted">
                     Objective
                   </h2>
-                  <p className="mt-2 whitespace-pre-wrap text-stone-100">
+                  <p className="mt-2 whitespace-pre-wrap text-ink">
                     {pageState.path.display_objective}
                   </p>
                 </div>
                 {pageState.progress && pageState.progress.totalVideos > 0 && (
                   <div>
-                    <h2 className="text-sm font-medium text-stone-300">
+                    <h2 className="text-sm font-medium text-ink-muted">
                       Progress
                     </h2>
-                    <p className="mt-2 text-sm text-stone-400">
+                    <p className="mt-2 text-sm text-ink-muted">
                       {pageState.progress.practicedCount} of{' '}
                       {pageState.progress.totalVideos} practiced
                     </p>
                     {durationSummary && durationSummary.remainingVideos > 0 && (
-                      <p className="mt-1 text-sm font-medium text-amber-100/80">
+                      <p className="mt-1 text-sm font-medium text-ink-muted">
                         {durationSummary.remainingSeconds > 0
                           ? `${formatVideoMinutes(durationSummary.remainingSeconds)} of video to go`
                           : 'Video time remaining is being checked'}
@@ -703,7 +701,7 @@ export default function PathDetailPage() {
                     {resumePathHref && (
                       <Link
                         href={resumePathHref}
-                        className="mt-3 inline-flex rounded-full bg-stone-100 px-4 py-2 text-sm font-medium text-stone-950 transition hover:bg-white"
+                        className="mt-3 inline-flex rounded-md bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-ink/90"
                       >
                         Resume path
                       </Link>
@@ -712,10 +710,10 @@ export default function PathDetailPage() {
                 )}
                 {pageState.latestJob && (
                   <div>
-                    <h2 className="text-sm font-medium text-stone-300">
+                    <h2 className="text-sm font-medium text-ink-muted">
                       Research status
                     </h2>
-                    <p className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-amber-100/70">
+                    <p className="mt-2 text-xs font-semibold tracking-[0.04em] text-ink-muted">
                       {pageState.latestJob.status}
                       {pageState.latestJob.phase
                         ? ` · ${pageState.latestJob.phase}`
@@ -725,7 +723,7 @@ export default function PathDetailPage() {
                         : ''}
                     </p>
                     {pageState.latestJob.resultSummary && (
-                      <p className="mt-2 text-sm text-stone-400">
+                      <p className="mt-2 text-sm text-ink-muted">
                         {pageState.latestJob.resultSummary}
                       </p>
                     )}
@@ -735,7 +733,7 @@ export default function PathDetailPage() {
 
               {failureFromJob && (
                 <div
-                  className="mt-5 rounded-[1.25rem] border border-amber-200/20 bg-amber-200/5 px-5 py-4 text-sm text-amber-50/90"
+                  className="mt-5 rounded-[1.25rem] border border-accent/40 bg-accent-soft px-5 py-4 text-sm text-ink/90"
                   role="status"
                 >
                   <p>{failureFromJob}</p>
@@ -744,7 +742,7 @@ export default function PathDetailPage() {
                       type="button"
                       onClick={() => void handleReconnectYouTube()}
                       disabled={isReconnectingYouTube}
-                      className="mt-3 inline-flex rounded-full bg-stone-100 px-4 py-2 text-sm font-medium text-stone-950 transition hover:bg-white disabled:opacity-60"
+                      className="mt-3 inline-flex rounded-md bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-ink/90 disabled:opacity-60"
                     >
                       {isReconnectingYouTube
                         ? 'Reconnecting...'
@@ -758,7 +756,7 @@ export default function PathDetailPage() {
                 <div
                   className={`mt-5 rounded-[1.25rem] px-5 py-4 text-sm ${
                     editError
-                      ? 'border border-red-300/20 bg-red-300/5 text-red-100'
+                      ? 'border border-danger/30 bg-danger-soft text-danger'
                       : 'border border-emerald-300/20 bg-emerald-300/5 text-emerald-50'
                   }`}
                   role="status"
@@ -773,7 +771,7 @@ export default function PathDetailPage() {
                     type="button"
                     onClick={() => void handleResearch()}
                     disabled={isResearching}
-                    className="rounded-full bg-stone-100 px-4 py-2 text-sm font-medium text-stone-950 transition hover:bg-white disabled:opacity-60"
+                    className="rounded-md bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-ink/90 disabled:opacity-60"
                   >
                     {isResearching
                       ? 'Researching...'
@@ -788,7 +786,7 @@ export default function PathDetailPage() {
                   <>
                     <Link
                       href={buildPathRegenerateHref(pathId)}
-                      className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-stone-200 transition hover:bg-white/[0.06]"
+                      className="rounded-md border border-line bg-transparent px-4 py-2 text-sm font-medium text-ink transition hover:bg-paper-2"
                     >
                       Regenerate
                     </Link>
@@ -799,7 +797,7 @@ export default function PathDetailPage() {
                       onClick={() =>
                         setIsSequenceEditorOpen((current) => !current)
                       }
-                      className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-stone-200 transition hover:bg-white/[0.06]"
+                      className="rounded-md border border-line bg-transparent px-4 py-2 text-sm font-medium text-ink transition hover:bg-paper-2"
                     >
                       Edit sequence
                     </button>
@@ -809,7 +807,7 @@ export default function PathDetailPage() {
                   type="button"
                   onClick={() => void handleDelete()}
                   disabled={isDeleting}
-                  className="rounded-full border border-red-300/25 bg-red-300/10 px-4 py-2 text-sm font-medium text-red-100 transition hover:bg-red-300/15 disabled:opacity-60"
+                  className="rounded-full border border-danger/30 bg-danger-soft px-4 py-2 text-sm font-medium text-danger transition hover:bg-danger-soft disabled:opacity-60"
                 >
                   {isDeleting ? 'Deleting...' : 'Delete path'}
                 </button>
@@ -817,19 +815,19 @@ export default function PathDetailPage() {
             </section>
 
             {pageState.draftRevision && (
-              <section className="mb-8 rounded-[1.5rem] border border-amber-200/20 bg-amber-200/5 p-5 sm:p-6">
-                <h2 className="text-lg font-medium tracking-[-0.02em] text-amber-50">
+              <section className="mb-8 rounded-xl border border-accent/40 bg-accent-soft p-5 sm:p-6">
+                <h2 className="text-lg font-medium tracking-[-0.02em] text-ink">
                   Draft revision {pageState.draftRevision.revision_number}
                 </h2>
-                <p className="mt-2 text-sm text-amber-50/80">
+                <p className="mt-2 text-sm text-ink/80">
                   Preview the regenerated sequence, then activate it explicitly.
                   The live path and its progress stay intact until you activate.
                 </p>
                 <ol className="mt-4 space-y-3">
                   {pageState.draftStages.map((stage) => (
-                    <li key={stage.id} className="text-sm text-stone-200">
+                    <li key={stage.id} className="text-sm text-ink">
                       <span className="font-medium">{stage.title}</span>
-                      <span className="text-stone-500">
+                      <span className="text-ink-muted">
                         {' '}
                         · {stage.videos.length} video
                         {stage.videos.length === 1 ? '' : 's'}
@@ -842,7 +840,7 @@ export default function PathDetailPage() {
                     type="button"
                     onClick={() => void handleActivateDraft()}
                     disabled={isActivating || !pageState.revision}
-                    className="rounded-full bg-stone-100 px-4 py-2 text-sm font-medium text-stone-950 transition hover:bg-white disabled:opacity-60"
+                    className="rounded-md bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-ink/90 disabled:opacity-60"
                   >
                     {isActivating ? 'Activating...' : 'Activate draft'}
                   </button>
@@ -862,7 +860,7 @@ export default function PathDetailPage() {
 
             <section className="mb-8 space-y-4">
               <div className="flex flex-wrap items-end justify-between gap-3">
-                <h2 className="text-xl font-medium tracking-[-0.03em] text-stone-100">
+                <h2 className="text-xl font-medium tracking-[-0.03em] text-ink">
                   Path map
                   {pageState.revision
                     ? ` · revision ${pageState.revision.revision_number}`
@@ -897,11 +895,11 @@ export default function PathDetailPage() {
             />
 
             {pageState.stages.length === 0 ? (
-              <section className="rounded-[1.5rem] border border-dashed border-white/15 bg-[#10100d]/60 px-6 py-14 text-center">
-                <h2 className="text-xl font-medium tracking-[-0.03em] text-stone-100">
+              <section className="rounded-xl border border-dashed border-line bg-white/60 px-6 py-14 text-center">
+                <h2 className="text-xl font-medium tracking-[-0.03em] text-ink">
                   Empty path
                 </h2>
-                <p className="mx-auto mt-3 max-w-xl text-stone-400">
+                <p className="mx-auto mt-3 max-w-xl text-ink-muted">
                   No stages yet. Research builds a stored sequence of real
                   videos. Reloading this page does not call a model.
                 </p>
@@ -918,12 +916,12 @@ export default function PathDetailPage() {
                   <div>
                     <h2
                       id="path-sequence-editor-heading"
-                      className="text-xl font-medium tracking-[-0.03em] text-stone-100"
+                      className="text-xl font-medium tracking-[-0.03em] text-ink"
                     >
                       Edit sequence
                     </h2>
-                    <p className="mt-1 max-w-2xl text-sm text-stone-500">
-                      Use <span className="text-stone-300">Dismiss</span> on a
+                    <p className="mt-1 max-w-2xl text-sm text-ink-muted">
+                      Use <span className="text-ink-muted">Dismiss</span> on a
                       video to hide it from this path while keeping it available
                       to restore later.
                     </p>
@@ -931,7 +929,7 @@ export default function PathDetailPage() {
                   <button
                     type="button"
                     onClick={() => setIsSequenceEditorOpen(false)}
-                    className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-stone-200 transition hover:bg-white/[0.06]"
+                    className="rounded-md border border-line bg-transparent px-4 py-2 text-sm font-medium text-ink transition hover:bg-paper-2"
                   >
                     Done
                   </button>
@@ -950,16 +948,16 @@ export default function PathDetailPage() {
                     return (
                       <li
                         key={stage.id}
-                        className="rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 p-5 sm:p-6"
+                        className="rounded-xl border border-line bg-white/70 p-5 sm:p-6"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div className="min-w-0 flex-1">
                             <div className="flex items-baseline gap-3">
-                              <span className="font-mono text-xs uppercase tracking-[0.2em] text-amber-100/60">
+                              <span className="text-xs font-semibold tracking-[0.04em] text-ink-muted">
                                 Stage {stage.position + 1}
                               </span>
                               <input
-                                className="w-full max-w-md rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-lg font-medium tracking-[-0.02em] text-stone-50 outline-none focus:border-amber-200/30"
+                                className="w-full max-w-md rounded-xl border border-line bg-paper-2 px-3 py-2 text-lg font-medium tracking-[-0.02em] text-ink outline-none focus:border-accent/40"
                                 defaultValue={stage.title}
                                 disabled={isApplyingEdit || !pageState.revision}
                                 onBlur={(event) => {
@@ -981,10 +979,10 @@ export default function PathDetailPage() {
                                 }}
                               />
                             </div>
-                            <p className="mt-3 text-sm text-stone-300">
+                            <p className="mt-3 text-sm text-ink-muted">
                               {stage.learning_objective}
                             </p>
-                            <p className="mt-2 text-sm text-stone-500">
+                            <p className="mt-2 text-sm text-ink-muted">
                               {stage.reason}
                             </p>
                           </div>
@@ -1013,7 +1011,7 @@ export default function PathDetailPage() {
                                     pageState.revision.edit_version,
                                 });
                               }}
-                              className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-stone-300 disabled:opacity-40"
+                              className="rounded-full border border-line px-3 py-1.5 text-xs text-ink-muted disabled:opacity-40"
                             >
                               Up
                             </button>
@@ -1041,7 +1039,7 @@ export default function PathDetailPage() {
                                     pageState.revision.edit_version,
                                 });
                               }}
-                              className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-stone-300 disabled:opacity-40"
+                              className="rounded-full border border-line px-3 py-1.5 text-xs text-ink-muted disabled:opacity-40"
                             >
                               Down
                             </button>
@@ -1051,7 +1049,7 @@ export default function PathDetailPage() {
                                 Boolean(stageFollowUp) || isCompletingStage
                               }
                               onClick={() => setReflectingStageId(stage.id)}
-                              className="rounded-full border border-amber-200/25 bg-amber-300/10 px-3 py-1.5 text-xs text-amber-50 disabled:opacity-50"
+                              className="rounded-full border border-accent/40 bg-accent-soft px-3 py-1.5 text-xs text-ink disabled:opacity-50"
                             >
                               {stageFollowUp
                                 ? 'Completed'
@@ -1063,11 +1061,11 @@ export default function PathDetailPage() {
                         </div>
 
                         {isReflecting && !stageFollowUp && (
-                          <div className="mt-4 rounded-2xl border border-amber-200/20 bg-amber-300/[0.06] px-4 py-4">
-                            <p className="text-sm font-medium text-amber-50">
+                          <div className="mt-4 rounded-2xl border border-accent/40 bg-accent-soft px-4 py-4">
+                            <p className="text-sm font-medium text-ink">
                               Optional reflection
                             </p>
-                            <p className="mt-1 text-sm text-stone-400">
+                            <p className="mt-1 text-sm text-ink-muted">
                               What did you understand or practice? Skip if you
                               prefer — completion still saves a follow-up.
                             </p>
@@ -1082,7 +1080,7 @@ export default function PathDetailPage() {
                               maxLength={2000}
                               rows={3}
                               placeholder="I practiced…"
-                              className="mt-3 w-full rounded-xl border border-white/10 bg-[#080806]/80 px-3 py-2 text-sm text-stone-100 outline-none focus:border-amber-200/30"
+                              className="mt-3 w-full rounded-xl border border-line bg-paper/80 px-3 py-2 text-sm text-ink outline-none focus:border-accent/40"
                             />
                             <div className="mt-3 flex flex-wrap gap-2">
                               <button
@@ -1098,7 +1096,7 @@ export default function PathDetailPage() {
                                       ]?.trim() || null,
                                   })
                                 }
-                                className="rounded-full border border-amber-200/30 bg-amber-200/15 px-3 py-1.5 text-xs text-amber-50 disabled:opacity-50"
+                                className="rounded-full border border-accent/40 bg-accent-soft px-3 py-1.5 text-xs text-ink disabled:opacity-50"
                               >
                                 {isCompletingStage
                                   ? 'Saving…'
@@ -1113,7 +1111,7 @@ export default function PathDetailPage() {
                                     stageId: stage.id,
                                   })
                                 }
-                                className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-stone-300 disabled:opacity-50"
+                                className="rounded-full border border-line px-3 py-1.5 text-xs text-ink-muted disabled:opacity-50"
                               >
                                 Skip reflection
                               </button>
@@ -1121,7 +1119,7 @@ export default function PathDetailPage() {
                                 type="button"
                                 disabled={isCompletingStage}
                                 onClick={() => setReflectingStageId(null)}
-                                className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-stone-500 disabled:opacity-50"
+                                className="rounded-full border border-line px-3 py-1.5 text-xs text-ink-muted disabled:opacity-50"
                               >
                                 Cancel
                               </button>
@@ -1130,21 +1128,21 @@ export default function PathDetailPage() {
                         )}
 
                         {stageFollowUp && (
-                          <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4">
-                            <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-stone-500">
+                          <div className="mt-4 rounded-2xl border border-line bg-paper-2 px-4 py-4">
+                            <p className="text-xs font-semibold tracking-[0.04em] text-ink-muted">
                               Follow-up · {stageFollowUp.source}
                             </p>
-                            <p className="mt-2 text-sm text-stone-200">
+                            <p className="mt-2 text-sm text-ink">
                               {stageFollowUp.practicedSummary}
                             </p>
-                            <p className="mt-3 text-sm text-stone-300">
+                            <p className="mt-3 text-sm text-ink-muted">
                               {stageFollowUp.encouragement}
                             </p>
-                            <p className="mt-3 text-sm text-amber-50/90">
+                            <p className="mt-3 text-sm text-ink/90">
                               {stageFollowUp.nextStep}
                             </p>
                             {stageFollowUp.reflection && (
-                              <p className="mt-3 text-sm text-stone-500">
+                              <p className="mt-3 text-sm text-ink-muted">
                                 Your reflection: {stageFollowUp.reflection}
                               </p>
                             )}
@@ -1163,7 +1161,7 @@ export default function PathDetailPage() {
                             return (
                               <li
                                 key={video.id}
-                                className="rounded-2xl border border-white/8 bg-white/[0.025] px-4 py-3"
+                                className="rounded-2xl border border-line bg-paper-2 px-4 py-3"
                               >
                                 <div className="flex flex-wrap items-start justify-between gap-3">
                                   <Link
@@ -1172,12 +1170,12 @@ export default function PathDetailPage() {
                                       pathId,
                                       video.id
                                     )}
-                                    className="min-w-0 flex-1 transition hover:text-amber-50"
+                                    className="min-w-0 flex-1 transition hover:text-ink"
                                   >
-                                    <p className="flex items-start gap-2 font-medium text-stone-100">
+                                    <p className="flex items-start gap-2 font-medium text-ink">
                                       {finished ? (
                                         <span
-                                          className="mt-0.5 shrink-0 text-emerald-400"
+                                          className="mt-0.5 shrink-0 text-success"
                                           aria-label="Finished"
                                           title="Finished"
                                         >
@@ -1190,10 +1188,10 @@ export default function PathDetailPage() {
                                         {practiced ? ' · practiced' : ''}
                                       </span>
                                     </p>
-                                    <p className="mt-1 text-sm text-stone-500">
+                                    <p className="mt-1 text-sm text-ink-muted">
                                       {video.channel_title || 'YouTube'}
                                     </p>
-                                    <p className="mt-2 text-sm text-stone-400">
+                                    <p className="mt-2 text-sm text-ink-muted">
                                       {video.selection_reason}
                                     </p>
                                   </Link>
@@ -1226,7 +1224,7 @@ export default function PathDetailPage() {
                                             pageState.revision.edit_version,
                                         });
                                       }}
-                                      className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-stone-300 disabled:opacity-40"
+                                      className="rounded-full border border-line px-2.5 py-1 text-xs text-ink-muted disabled:opacity-40"
                                     >
                                       Up
                                     </button>
@@ -1258,7 +1256,7 @@ export default function PathDetailPage() {
                                             pageState.revision.edit_version,
                                         });
                                       }}
-                                      className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-stone-300 disabled:opacity-40"
+                                      className="rounded-full border border-line px-2.5 py-1 text-xs text-ink-muted disabled:opacity-40"
                                     >
                                       Down
                                     </button>
@@ -1278,7 +1276,7 @@ export default function PathDetailPage() {
                                               pageState.revision.edit_version,
                                           });
                                         }}
-                                        className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-stone-300 disabled:opacity-40"
+                                        className="rounded-full border border-line px-2.5 py-1 text-xs text-ink-muted disabled:opacity-40"
                                       >
                                         To prev stage
                                       </button>
@@ -1300,7 +1298,7 @@ export default function PathDetailPage() {
                                                 pageState.revision.edit_version,
                                             });
                                           }}
-                                          className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-stone-300 disabled:opacity-40"
+                                          className="rounded-full border border-line px-2.5 py-1 text-xs text-ink-muted disabled:opacity-40"
                                         >
                                           To next stage
                                         </button>
@@ -1314,7 +1312,7 @@ export default function PathDetailPage() {
                                           practiced: !practiced,
                                         })
                                       }
-                                      className="rounded-full border border-amber-200/25 bg-amber-300/10 px-2.5 py-1 text-xs text-amber-50"
+                                      className="rounded-full border border-accent/40 bg-accent-soft px-2.5 py-1 text-xs text-ink"
                                     >
                                       {practiced ? 'Unmark' : 'Practiced'}
                                     </button>
@@ -1359,14 +1357,14 @@ export default function PathDetailPage() {
                                       }))
                                     }
                                     placeholder="Replace with YouTube URL"
-                                    className="min-w-[14rem] flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-stone-100 outline-none focus:border-amber-200/30"
+                                    className="min-w-[14rem] flex-1 rounded-xl border border-line bg-paper-2 px-3 py-2 text-sm text-ink outline-none focus:border-accent/40"
                                   />
                                   <button
                                     type="submit"
                                     disabled={
                                       isApplyingEdit || !pageState.revision
                                     }
-                                    className="rounded-full border border-white/10 px-3 py-2 text-xs text-stone-200 disabled:opacity-40"
+                                    className="rounded-full border border-line px-3 py-2 text-xs text-ink disabled:opacity-40"
                                   >
                                     Replace
                                   </button>
@@ -1406,12 +1404,12 @@ export default function PathDetailPage() {
                               }))
                             }
                             placeholder="Add YouTube URL to this stage"
-                            className="min-w-[14rem] flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-stone-100 outline-none focus:border-amber-200/30"
+                            className="min-w-[14rem] flex-1 rounded-xl border border-line bg-paper-2 px-3 py-2 text-sm text-ink outline-none focus:border-accent/40"
                           />
                           <button
                             type="submit"
                             disabled={isApplyingEdit || !pageState.revision}
-                            className="rounded-full border border-white/10 px-3 py-2 text-xs text-stone-200 disabled:opacity-40"
+                            className="rounded-full border border-line px-3 py-2 text-xs text-ink disabled:opacity-40"
                           >
                             Add video
                           </button>

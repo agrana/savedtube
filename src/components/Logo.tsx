@@ -4,7 +4,7 @@ interface LogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
   showText?: boolean;
   className?: string;
-  variant?: 'default' | 'light' | 'dark' | 'white';
+  variant?: 'default' | 'light' | 'dark' | 'white' | 'ink';
 }
 
 export default function Logo({
@@ -29,7 +29,6 @@ export default function Logo({
 
   const logoSource = '/savedtube-logo-mystic-256.png';
 
-  // Theme-aware color classes for text
   const getTextColor = () => {
     switch (variant) {
       case 'light':
@@ -38,8 +37,10 @@ export default function Logo({
         return 'text-gray-900';
       case 'white':
         return 'text-white';
+      case 'ink':
+        return 'font-display text-ink tracking-[-0.03em]';
       default:
-        return 'text-gray-900 dark:text-gray-100';
+        return 'font-display text-ink tracking-[-0.03em]';
     }
   };
 
@@ -47,7 +48,6 @@ export default function Logo({
 
   return (
     <div className={`flex items-center gap-2 ${className}`}>
-      {/* Logo Icon */}
       <div className={`${sizeClasses[size]} flex-shrink-0 relative`}>
         <Image
           src={logoSource}
@@ -59,7 +59,6 @@ export default function Logo({
         />
       </div>
 
-      {/* Text Logo */}
       {showText && (
         <div className={`font-bold ${textColor} ${textSizes[size]}`}>
           <span>SavedTube</span>

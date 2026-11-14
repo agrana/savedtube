@@ -966,20 +966,20 @@ export default function WatchPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-24 w-24 border-b-2 border-amber-200"></div>
+      <div className="min-h-screen bg-paper text-ink flex items-center justify-center">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-line border-t-accent"></div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center px-5">
-        <div className="rounded-[2rem] border border-red-300/20 bg-[#10100d]/90 p-8 text-center shadow-2xl shadow-black/50">
-          <h1 className="text-2xl font-medium tracking-[-0.03em] text-red-100 mb-4">
+      <div className="min-h-screen bg-paper text-ink flex items-center justify-center px-5">
+        <div className="rounded-xl border border-danger/30 bg-white/70 p-8 text-center shadow-sm">
+          <h1 className="text-2xl font-medium tracking-[-0.03em] text-danger mb-4">
             Error
           </h1>
-          <p className="text-red-200/80 mb-5">{error}</p>
+          <p className="text-danger mb-5">{error}</p>
           <Link
             href={
               isPublicDemoWatch
@@ -988,7 +988,7 @@ export default function WatchPage() {
                   ? `/paths/${pathId}`
                   : '/dashboard'
             }
-            className="rounded-full bg-stone-100 px-5 py-2.5 text-sm font-medium text-stone-950 transition hover:bg-white"
+            className="rounded-md bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-ink/90"
           >
             {isPublicDemoWatch
               ? 'Back to demo'
@@ -1047,7 +1047,7 @@ export default function WatchPage() {
         : '← Paths';
   const isPathWatch = mode === 'path' && pathContext !== null;
   const pathNavButtonClassName =
-    'rounded-full border border-white/10 px-4 py-2 text-sm text-stone-200 transition hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080806] disabled:cursor-not-allowed disabled:opacity-40';
+    'rounded-full border border-line px-4 py-2 text-sm text-ink transition hover:bg-paper-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-40';
 
   const activeResumeRequest =
     resumeRequest?.identityKey === watchIdentityKey ? resumeRequest : null;
@@ -1154,29 +1154,26 @@ export default function WatchPage() {
   );
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#080806] text-stone-100">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(circle_at_50%_0%,rgba(245,158,11,0.14),transparent_42%),linear-gradient(180deg,rgba(255,255,255,0.045),transparent_55%)]" />
-      <div className="pointer-events-none absolute left-1/2 top-20 h-[1px] w-[78vw] -translate-x-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
-      <div className="absolute left-0 right-0 top-0 z-10 border-b border-white/[0.06] bg-[#080806]/70 backdrop-blur-xl">
+    <div className="relative min-h-screen overflow-hidden bg-paper text-ink">
+      <div className="absolute left-0 right-0 top-0 z-10 border-b border-line bg-paper/70 backdrop-blur-xl">
         <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <div className="flex min-w-0 items-center gap-4">
             <Link
               href={backHref}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-sm font-medium text-stone-300 transition hover:bg-white/[0.06] hover:text-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080806]"
+              className="rounded-md border border-line bg-transparent px-3 py-2 text-sm font-medium text-ink-muted transition hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
             >
               {backLabel}
             </Link>
             {isPathWatch ? (
-              <p className="min-w-0 truncate font-mono text-[10px] uppercase tracking-[0.2em] text-amber-100/70">
+              <p className="min-w-0 truncate text-[10px] font-semibold tracking-[0.04em] text-ink-muted">
                 {pathContext.pathTitle}
               </p>
             ) : (
               <div className="min-w-0">
-                <h1 className="max-w-[42vw] truncate text-base font-medium tracking-[-0.02em] text-stone-50 sm:text-lg">
+                <h1 className="max-w-[42vw] truncate text-base font-medium tracking-[-0.02em] text-ink sm:text-lg">
                   {displayTitle}
                 </h1>
-                <p className="truncate text-sm text-stone-400">
+                <p className="truncate text-sm text-ink-muted">
                   {displayChannel}
                 </p>
               </div>
@@ -1190,7 +1187,7 @@ export default function WatchPage() {
                   type="button"
                   onClick={() => void markPracticed(!pathContext.practiced)}
                   disabled={isMarkingPracticed}
-                  className="rounded-full border border-amber-200/25 bg-amber-300/10 px-3 py-2 text-xs font-medium text-amber-50 transition hover:bg-amber-300/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080806] disabled:opacity-60"
+                  className="rounded-full border border-accent/40 bg-accent-soft px-3 py-2 text-xs font-medium text-ink transition hover:bg-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-60"
                 >
                   {pathContext.practiced ? 'Practiced' : 'Mark practiced'}
                 </button>
@@ -1204,7 +1201,7 @@ export default function WatchPage() {
               </>
             )}
             {!isPathWatch && positionLabel && (
-              <span className="hidden font-mono text-xs uppercase tracking-[0.18em] text-amber-100/60 sm:inline">
+              <span className="hidden text-xs font-semibold tracking-[0.04em] text-ink-muted sm:inline">
                 {positionLabel}
               </span>
             )}
@@ -1213,15 +1210,15 @@ export default function WatchPage() {
               role="switch"
               aria-checked={autoplayEnabled}
               onClick={() => setAutoplayEnabled((prev) => !prev)}
-              className="flex items-center gap-2 text-xs text-stone-300 transition hover:text-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080806] sm:text-sm"
+              className="flex items-center gap-2 text-xs text-ink-muted transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper sm:text-sm"
               title="Toggle autoplay"
             >
               <span className="hidden sm:inline">Autoplay</span>
               <span
                 className={`relative inline-flex h-5 w-9 items-center rounded-full border transition-colors ${
                   autoplayEnabled
-                    ? 'border-amber-200/30 bg-amber-300/30'
-                    : 'border-white/10 bg-white/[0.06]'
+                    ? 'border-accent/40 bg-accent-soft'
+                    : 'border-line bg-paper-2'
                 }`}
               >
                 <span
@@ -1231,7 +1228,7 @@ export default function WatchPage() {
                 />
               </span>
             </button>
-            <div className="hidden text-xs text-stone-500 lg:block">
+            <div className="hidden text-xs text-ink-muted lg:block">
               ← → navigate · Esc exit
             </div>
           </div>
@@ -1241,28 +1238,28 @@ export default function WatchPage() {
       {isPathWatch ? (
         <div className="relative z-0 mx-auto w-full max-w-4xl px-5 pb-24 pt-28 sm:px-8">
           <div className="space-y-5">
-            <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#10100d] shadow-2xl shadow-black/40">
+            <div className="overflow-hidden rounded-xl border border-line bg-white shadow-sm">
               {player}
             </div>
 
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] px-5 py-5 sm:px-6">
+            <div className="rounded-xl border border-line bg-paper-2 px-5 py-5 sm:px-6">
               <div className="flex items-start justify-between gap-4">
-                <p className="min-w-0 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-100/70">
+                <p className="min-w-0 text-[10px] font-semibold tracking-[0.04em] text-ink-muted">
                   {pathContext.pathTitle}
                 </p>
                 {pathLessonOrdinal !== null && pathLessonTotal !== null ? (
                   <p
-                    className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500"
+                    className="shrink-0 text-[10px] font-semibold tracking-[0.04em] text-ink-muted"
                     aria-label={`Lesson ${pathLessonOrdinal} of ${pathLessonTotal}`}
                   >
                     {pathLessonOrdinal}/{pathLessonTotal}
                   </p>
                 ) : null}
               </div>
-              <h1 className="mt-3 flex items-start gap-2 text-lg font-medium leading-snug tracking-[-0.02em] text-stone-50 sm:text-xl">
+              <h1 className="mt-3 flex items-start gap-2 text-lg font-medium leading-snug tracking-[-0.02em] text-ink sm:text-xl">
                 {watchedCompleted ? (
                   <span
-                    className="mt-1 inline-flex shrink-0 font-mono text-sm text-emerald-400"
+                    className="mt-1 inline-flex shrink-0 font-mono text-sm text-success"
                     aria-label="Finished"
                     title="Finished"
                   >
@@ -1271,10 +1268,10 @@ export default function WatchPage() {
                 ) : null}
                 <span className="min-w-0">{displayTitle}</span>
               </h1>
-              <p className="mt-1.5 text-sm text-stone-500">{displayChannel}</p>
+              <p className="mt-1.5 text-sm text-ink-muted">{displayChannel}</p>
               {pathContext.stageTitle ? (
-                <p className="mt-4 max-w-prose text-sm leading-6 text-stone-400">
-                  <span className="text-stone-300">
+                <p className="mt-4 max-w-prose text-sm leading-6 text-ink-muted">
+                  <span className="text-ink-muted">
                     {pathContext.stageTitle}
                   </span>
                 </p>
@@ -1299,7 +1296,7 @@ export default function WatchPage() {
               </div>
               {pathContext.sequence.length > 0 ? (
                 <ol
-                  className="mt-5 space-y-1.5 border-t border-white/[0.06] pt-4"
+                  className="mt-5 space-y-1.5 border-t border-line pt-4"
                   aria-label="Watch sequence"
                 >
                   {pathContext.sequence.map((item, index) => {
@@ -1316,18 +1313,14 @@ export default function WatchPage() {
                             pathContext.pathId,
                             item.pathVideoId
                           )}
-                          className={`flex items-start gap-2 rounded-xl px-2 py-1.5 text-sm transition hover:bg-white/[0.04] ${
-                            isCurrent
-                              ? 'bg-white/[0.05] text-amber-50'
-                              : 'text-stone-300'
+                          className={`flex items-start gap-2 rounded-xl px-2 py-1.5 text-sm transition hover:bg-paper-2 ${
+                            isCurrent ? 'bg-paper-2 text-ink' : 'text-ink-muted'
                           }`}
                           aria-current={isCurrent ? 'true' : undefined}
                         >
                           <span
                             className={`mt-0.5 w-4 shrink-0 text-center font-mono text-xs ${
-                              itemFinished
-                                ? 'text-emerald-400'
-                                : 'text-stone-600'
+                              itemFinished ? 'text-success' : 'text-ink-muted'
                             }`}
                             aria-hidden={!itemFinished}
                             aria-label={itemFinished ? 'Finished' : undefined}
@@ -1344,35 +1337,35 @@ export default function WatchPage() {
                 </ol>
               ) : null}
               {!isPublicDemoWatch ? (
-                <div className="mt-5 space-y-4 border-t border-white/[0.06] pt-4">
+                <div className="mt-5 space-y-4 border-t border-line pt-4">
                   <div className="flex flex-wrap items-center gap-3">
                     <button
                       type="button"
                       onClick={addBookmark}
                       disabled={currentTime <= 0}
-                      className="rounded-full border border-amber-200/25 bg-amber-300/10 px-4 py-2 text-sm font-medium text-amber-50 transition hover:bg-amber-300/15 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="rounded-full border border-accent/40 bg-accent-soft px-4 py-2 text-sm font-medium text-ink transition hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       Add bookmark at {formatBookmarkTime(currentTime)}
                     </button>
-                    <span className="text-xs text-stone-500">
+                    <span className="text-xs text-ink-muted">
                       Your return position is saved automatically.
                     </span>
                   </div>
                   {bookmarks.length > 0 ? (
                     <div className="space-y-2">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone-500">
+                      <p className="text-[10px] font-semibold tracking-[0.04em] text-ink-muted">
                         Bookmarks
                       </p>
                       <div className="space-y-2">
                         {bookmarks.map((bookmark, index) => (
                           <div
                             key={bookmark.id}
-                            className="flex flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] p-2"
+                            className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-paper-2 p-2"
                           >
                             <button
                               type="button"
                               onClick={() => jumpToBookmark(bookmark)}
-                              className="rounded-full px-2 py-1.5 text-xs text-stone-200 transition hover:bg-white/[0.08] hover:text-white"
+                              className="rounded-full px-2 py-1.5 text-xs text-ink transition hover:bg-paper-2 hover:text-white"
                               aria-label={`Jump to ${bookmark.name} at ${formatBookmarkTime(bookmark.time)}`}
                             >
                               {formatBookmarkTime(bookmark.time)}
@@ -1390,12 +1383,12 @@ export default function WatchPage() {
                                 }
                               }}
                               aria-label={`Name bookmark ${index + 1}`}
-                              className="min-w-[10rem] flex-1 rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-xs text-stone-100 outline-none transition placeholder:text-stone-600 focus:border-amber-200/40 focus:ring-1 focus:ring-amber-200/30"
+                              className="min-w-[10rem] flex-1 rounded-full border border-line bg-paper-2 px-3 py-1.5 text-xs text-ink outline-none transition placeholder:text-ink-muted focus:border-accent/40 focus:ring-1 focus:ring-focus/80"
                             />
                             <button
                               type="button"
                               onClick={() => removeBookmark(bookmark.id)}
-                              className="rounded-full px-2 py-1.5 text-xs text-stone-500 transition hover:bg-white/[0.08] hover:text-red-200"
+                              className="rounded-full px-2 py-1.5 text-xs text-ink-muted transition hover:bg-paper-2 hover:text-red-200"
                               aria-label={`Remove bookmark ${index + 1}`}
                             >
                               ×
@@ -1410,7 +1403,7 @@ export default function WatchPage() {
             </div>
 
             {!isPublicDemoWatch ? (
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-ink-muted">
                 Practice loops on this video are shared across paths.
               </p>
             ) : null}
@@ -1419,21 +1412,21 @@ export default function WatchPage() {
       ) : (
         <>
           <div className="relative z-0 flex min-h-screen items-center justify-center px-5 py-28 sm:px-8">
-            <div className="w-full max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#10100d]/90 p-2 shadow-2xl shadow-black/50">
+            <div className="w-full max-w-6xl overflow-hidden rounded-xl border border-line bg-white/70 p-2 shadow-sm">
               {player}
             </div>
           </div>
 
           {mode === 'playlist' && (
             <div className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 transform">
-              <div className="flex items-center gap-4 rounded-full border border-white/10 bg-[#10100d]/85 px-5 py-3 shadow-2xl shadow-black/40 backdrop-blur-xl">
+              <div className="flex items-center gap-4 rounded-full border border-line bg-white/85 px-5 py-3 shadow-sm backdrop-blur-xl">
                 <button
                   onClick={goToPrevious}
                   disabled={!hasPrevious}
-                  className={`rounded-full p-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080806] ${
+                  className={`rounded-full p-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${
                     hasPrevious
-                      ? 'text-stone-100 hover:bg-white hover:text-stone-950'
-                      : 'cursor-not-allowed text-stone-600'
+                      ? 'text-ink hover:bg-white hover:text-paper'
+                      : 'cursor-not-allowed text-ink-muted'
                   }`}
                   title="Previous video"
                 >
@@ -1452,17 +1445,17 @@ export default function WatchPage() {
                   </svg>
                 </button>
 
-                <div className="font-mono text-sm text-stone-300">
+                <div className="font-mono text-sm text-ink-muted">
                   {positionLabel}
                 </div>
 
                 <button
                   onClick={goToNext}
                   disabled={!hasNext}
-                  className={`rounded-full p-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080806] ${
+                  className={`rounded-full p-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${
                     hasNext
-                      ? 'text-stone-100 hover:bg-white hover:text-stone-950'
-                      : 'cursor-not-allowed text-stone-600'
+                      ? 'text-ink hover:bg-white hover:text-paper'
+                      : 'cursor-not-allowed text-ink-muted'
                   }`}
                   title="Next video"
                 >

@@ -467,9 +467,9 @@ export function YouTubePlayer({
         className="absolute top-0 left-0 w-full h-full"
       />
       {!isPlayerReady && !apiLoadError && (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#10100d]">
-          <div className="text-center text-stone-100">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-200 mx-auto mb-4"></div>
+        <div className="absolute inset-0 flex items-center justify-center bg-white">
+          <div className="text-center text-ink">
+            <div className="animate-spin rounded-full h-12 w-12 border-2 border-line border-t-accent mx-auto mb-4"></div>
             <p>Loading video...</p>
           </div>
         </div>
@@ -477,9 +477,9 @@ export function YouTubePlayer({
       {apiLoadError ? (
         <div
           role="status"
-          className="absolute inset-0 flex items-center justify-center bg-[#10100d] px-6"
+          className="absolute inset-0 flex items-center justify-center bg-white px-6"
         >
-          <p className="max-w-sm text-center text-sm text-stone-300">
+          <p className="max-w-sm text-center text-sm text-ink-muted">
             {apiLoadError}
           </p>
         </div>

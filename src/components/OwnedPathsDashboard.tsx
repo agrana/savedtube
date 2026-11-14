@@ -1,12 +1,17 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { useSession, signOut } from 'next-auth/react';
-import Image from 'next/image';
+import { useSession } from 'next-auth/react';
 import Link from 'next/link';
-import Logo from '@/components/Logo';
+import StudioShell from '@/components/StudioShell';
 import type { PathRecord } from '@/lib/paths';
 import type { DueReviewSummary } from '@/lib/path-quiz';
+import {
+  btnGhost,
+  btnPrimary,
+  statusError,
+  surfacePanel,
+} from '@/lib/studio-ui';
 
 type ListState =
   | { status: 'loading' }
@@ -80,20 +85,23 @@ export default function OwnedPathsDashboard() {
 
   if (sessionStatus === 'loading') {
     return (
-      <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-24 w-24 border-b-2 border-amber-200" />
+      <div className="flex min-h-screen items-center justify-center bg-paper text-ink">
+        <div
+          className="h-10 w-10 animate-spin rounded-full border-2 border-line border-t-accent"
+          aria-label="Loading"
+        />
       </div>
     );
   }
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center px-5">
-        <div className="rounded-[2rem] border border-white/10 bg-[#10100d]/90 p-8 text-center shadow-2xl shadow-black/50">
-          <h1 className="text-2xl font-medium tracking-[-0.03em] text-stone-50 mb-4">
-            Access Denied
+      <div className="flex min-h-screen items-center justify-center bg-paper px-5 text-ink">
+        <div className={`${surfacePanel} max-w-md p-8 text-center`}>
+          <h1 className="font-display text-2xl font-semibold tracking-[-0.03em]">
+            Sign in required
           </h1>
-          <p className="text-stone-400">
+          <p className="mt-3 text-ink-muted">
             Please sign in to view your learning paths.
           </p>
         </div>
@@ -102,81 +110,46 @@ export default function OwnedPathsDashboard() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#080806] text-stone-100">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(circle_at_50%_0%,rgba(245,158,11,0.16),transparent_42%),linear-gradient(180deg,rgba(255,255,255,0.045),transparent_55%)]" />
-      <div className="pointer-events-none absolute left-1/2 top-20 h-[1px] w-[78vw] -translate-x-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
-      <nav className="relative z-10 border-b border-white/[0.06] bg-[#080806]/70 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-          <div className="flex items-center gap-4">
-            <Logo size="lg" variant="white" showText={true} />
-            <span className="hidden rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] text-amber-100/80 sm:inline-flex">
-              Paths
-            </span>
-          </div>
-          <div className="flex items-center gap-3 sm:gap-4">
-            <div className="hidden items-center gap-3 sm:flex">
-              {session.user?.image && (
-                <Image
-                  className="h-8 w-8 rounded-full border border-white/10"
-                  src={session.user.image}
-                  alt={session.user.name || 'User'}
-                  width={32}
-                  height={32}
-                />
-              )}
-              <span className="max-w-36 truncate text-sm font-medium text-stone-300">
-                {session.user?.name}
-              </span>
-            </div>
-            <button
-              onClick={() => signOut({ callbackUrl: '/' })}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-stone-200 transition hover:bg-white/[0.06] hover:text-stone-50"
-            >
-              Sign out
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      <main className="relative z-10 mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
+    <StudioShell
+      current="paths"
+      userName={session.user?.name}
+      userImage={session.user?.image}
+    >
+      <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
         <section className="mb-9 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs uppercase tracking-[0.28em] text-amber-100/70">
+            <p className="text-sm font-semibold text-ink-muted">
               Your learning studio
             </p>
-            <h1 className="mt-4 text-4xl font-medium leading-[0.95] tracking-[-0.055em] text-stone-50 sm:text-5xl">
+            <h1 className="font-display mt-3 text-4xl font-semibold leading-[0.95] tracking-[-0.04em] text-ink sm:text-5xl">
               Your paths
             </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-stone-400">
+            <p className="mt-4 max-w-2xl text-lg leading-8 text-ink-muted">
               Open a path to continue, or create a new one from a learning goal.
             </p>
           </div>
-          <Link
-            href="/paths/new"
-            className="inline-flex shrink-0 items-center justify-center rounded-full bg-stone-100 px-6 py-3 text-sm font-medium text-stone-950 transition hover:bg-white"
-          >
+          <Link href="/paths/new" className={btnPrimary}>
             Create new path
           </Link>
         </section>
 
         <section>
           <div className="mb-5 flex items-center justify-between gap-3">
-            <h2 className="text-xl font-medium tracking-[-0.03em] text-stone-100">
+            <h2 className="font-display text-xl font-semibold tracking-[-0.03em]">
               Existing paths
             </h2>
             <button
               type="button"
               onClick={() => void fetchPaths()}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-stone-300 transition hover:bg-white/[0.06] hover:text-stone-100"
+              className={btnGhost}
             >
               Refresh
             </button>
           </div>
 
           {dueReviews.length > 0 && (
-            <div className="mb-6 rounded-[1.5rem] border border-amber-200/20 bg-amber-300/[0.05] px-5 py-4">
-              <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-amber-100/70">
+            <div className="mb-6 rounded-lg border border-accent/25 bg-accent-soft px-5 py-4">
+              <p className="text-xs font-semibold tracking-[0.04em] text-ink-muted">
                 Spaced recall due
               </p>
               <ul className="mt-3 space-y-2">
@@ -184,10 +157,10 @@ export default function OwnedPathsDashboard() {
                   <li key={item.pathId}>
                     <Link
                       href={`/paths/${item.pathId}#spaced-recall`}
-                      className="flex items-center justify-between gap-3 text-sm text-stone-200 transition hover:text-amber-50"
+                      className="studio-focus flex items-center justify-between gap-3 rounded-md text-sm text-ink hover:text-ink"
                     >
                       <span className="truncate">{item.pathTitle}</span>
-                      <span className="shrink-0 font-mono text-xs text-amber-100/70">
+                      <span className="shrink-0 text-xs font-semibold text-ink-muted">
                         {item.dueCount} due
                       </span>
                     </Link>
@@ -199,20 +172,23 @@ export default function OwnedPathsDashboard() {
 
           {listState.status === 'loading' && (
             <div className="flex justify-center py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-200" />
+              <div
+                className="h-10 w-10 animate-spin rounded-full border-2 border-line border-t-accent"
+                aria-label="Loading paths"
+              />
             </div>
           )}
 
           {listState.status === 'error' && (
-            <div className="rounded-[1.5rem] border border-red-300/20 bg-[#10100d]/90 px-6 py-10 text-center">
-              <h3 className="text-lg font-medium text-red-100 mb-2">
+            <div className={`${statusError} px-6 py-10 text-center`}>
+              <h3 className="mb-2 text-lg font-semibold">
                 Could not load paths
               </h3>
-              <p className="text-red-200/80">{listState.message}</p>
+              <p>{listState.message}</p>
               <button
                 type="button"
                 onClick={() => void fetchPaths()}
-                className="mt-5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-stone-200 transition hover:bg-white/[0.06]"
+                className={`${btnGhost} mt-5`}
               >
                 Try again
               </button>
@@ -220,38 +196,35 @@ export default function OwnedPathsDashboard() {
           )}
 
           {listState.status === 'empty' && (
-            <div className="rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 px-6 py-14 text-center">
-              <h3 className="text-lg font-medium text-stone-100 mb-2">
-                No paths yet
+            <div className={`${surfacePanel} px-6 py-14 text-center`}>
+              <h3 className="font-display mb-2 text-lg font-semibold">
+                No learning paths yet
               </h3>
-              <p className="text-stone-400">
-                Create your first path from a learning goal. Research runs once
-                after save.
+              <p className="text-ink-muted">
+                Start from a goal. SavedTube will research an ordered video
+                sequence you can refine.
               </p>
-              <Link
-                href="/paths/new"
-                className="mt-6 inline-flex items-center justify-center rounded-full bg-stone-100 px-6 py-3 text-sm font-medium text-stone-950 transition hover:bg-white"
-              >
-                Create new path
+              <Link href="/paths/new" className={`${btnPrimary} mt-6`}>
+                Create a path
               </Link>
             </div>
           )}
 
           {listState.status === 'ready' && (
-            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <ul className="divide-y divide-line border-t border-line">
               {listState.paths.map((path) => (
                 <li key={path.id}>
                   <Link
                     href={`/paths/${path.id}`}
-                    className="block rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 p-5 shadow-2xl shadow-black/20 transition duration-200 hover:-translate-y-0.5 hover:border-amber-200/25"
+                    className="studio-focus block py-5 transition hover:bg-paper-2/60"
                   >
-                    <h3 className="line-clamp-2 font-medium tracking-[-0.02em] text-stone-100">
+                    <h3 className="font-display line-clamp-2 text-lg font-semibold tracking-[-0.02em] text-ink">
                       {path.display_path || path.title}
                     </h3>
-                    <p className="mt-3 line-clamp-2 text-sm text-stone-400">
+                    <p className="mt-2 line-clamp-2 text-sm text-ink-muted">
                       {path.display_objective}
                     </p>
-                    <p className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-amber-100/60">
+                    <p className="mt-3 text-xs font-semibold tracking-[0.04em] text-ink-muted">
                       Updated{' '}
                       {new Date(path.updated_at).toLocaleDateString(undefined, {
                         year: 'numeric',
@@ -272,6 +245,6 @@ export default function OwnedPathsDashboard() {
           )}
         </section>
       </main>
-    </div>
+    </StudioShell>
   );
 }

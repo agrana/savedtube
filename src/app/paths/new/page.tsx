@@ -34,8 +34,8 @@ import {
 
 function NewPathPageFallback() {
   return (
-    <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center">
-      <div className="animate-spin rounded-full h-24 w-24 border-b-2 border-amber-200" />
+    <div className="min-h-screen bg-paper text-ink flex items-center justify-center">
+      <div className="h-10 w-10 animate-spin rounded-full border-2 border-line border-t-accent" />
     </div>
   );
 }
@@ -55,7 +55,7 @@ const researchProgressMoments = [
 ] as const;
 
 const selectClassName =
-  'mt-2 w-full rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm text-stone-100 outline-none transition focus:border-amber-200/40 focus:bg-white/[0.055]';
+  'mt-2 w-full rounded-2xl border border-line bg-paper-2 px-4 py-3 text-sm text-ink outline-none transition focus:border-accent/40 focus:bg-paper-2';
 
 const LEVEL_LABELS: Record<PathLearningLevel, string> = {
   beginner: 'Beginner',
@@ -444,20 +444,20 @@ function NewPathPageContent() {
 
   if (sessionStatus === 'loading') {
     return (
-      <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-24 w-24 border-b-2 border-amber-200" />
+      <div className="min-h-screen bg-paper text-ink flex items-center justify-center">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-line border-t-accent" />
       </div>
     );
   }
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center px-5">
-        <div className="rounded-[2rem] border border-white/10 bg-[#10100d]/90 p-8 text-center shadow-2xl shadow-black/50">
-          <h1 className="text-2xl font-medium tracking-[-0.03em] text-stone-50 mb-4">
+      <div className="min-h-screen bg-paper text-ink flex items-center justify-center px-5">
+        <div className="rounded-xl border border-line bg-white/70 p-8 text-center shadow-sm">
+          <h1 className="text-2xl font-medium tracking-[-0.03em] text-ink mb-4">
             Access Denied
           </h1>
-          <p className="text-stone-400">
+          <p className="text-ink-muted">
             Please sign in to create learning paths.
           </p>
         </div>
@@ -470,15 +470,12 @@ function NewPathPageContent() {
     Boolean(regeneratePathId) && prefillStatus === 'pending';
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#080806] text-stone-100">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(circle_at_50%_0%,rgba(245,158,11,0.16),transparent_42%),linear-gradient(180deg,rgba(255,255,255,0.045),transparent_55%)]" />
-      <div className="pointer-events-none absolute left-1/2 top-20 h-[1px] w-[78vw] -translate-x-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
-      <nav className="relative z-10 border-b border-white/[0.06] bg-[#080806]/70 backdrop-blur-xl">
+    <div className="relative min-h-screen overflow-hidden bg-paper text-ink">
+      <nav className="relative z-10 border-b border-line bg-paper/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
           <div className="flex items-center gap-4">
-            <Logo size="lg" variant="white" showText={true} />
-            <span className="hidden rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] text-amber-100/80 sm:inline-flex">
+            <Logo size="lg" variant="ink" showText={true} />
+            <span className="hidden rounded-md border border-line bg-transparent px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] text-ink-muted sm:inline-flex">
               {regeneratePathId || regenerateQueryInvalid
                 ? 'Regenerate'
                 : 'New path'}
@@ -487,27 +484,27 @@ function NewPathPageContent() {
           <div className="flex items-center gap-3 sm:gap-4">
             <Link
               href="/paths"
-              className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-stone-200 transition hover:bg-white/[0.06] hover:text-stone-50"
+              className="rounded-md border border-line bg-transparent px-4 py-2 text-sm font-medium text-ink transition hover:bg-paper-2 hover:text-ink"
             >
               Your paths
             </Link>
             <div className="hidden items-center gap-3 sm:flex">
               {session.user?.image && (
                 <Image
-                  className="h-8 w-8 rounded-full border border-white/10"
+                  className="h-8 w-8 rounded-full border border-line"
                   src={session.user.image}
                   alt={session.user.name || 'User'}
                   width={32}
                   height={32}
                 />
               )}
-              <span className="max-w-36 truncate text-sm font-medium text-stone-300">
+              <span className="max-w-36 truncate text-sm font-medium text-ink-muted">
                 {session.user?.name}
               </span>
             </div>
             <button
               onClick={() => signOut({ callbackUrl: '/' })}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-stone-200 transition hover:bg-white/[0.06] hover:text-stone-50"
+              className="rounded-md border border-line bg-transparent px-4 py-2 text-sm font-medium text-ink transition hover:bg-paper-2 hover:text-ink"
             >
               Sign out
             </button>
@@ -517,31 +514,31 @@ function NewPathPageContent() {
 
       <main className="relative z-10 mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
         <section className="mb-9 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.28em] text-amber-100/70">
+          <p className="text-xs font-semibold tracking-[0.04em] text-ink-muted">
             {regeneratePathId
               ? 'Update and regenerate'
               : 'Build your path to mastery'}
           </p>
-          <h1 className="mt-4 text-4xl font-medium leading-[0.95] tracking-[-0.055em] text-stone-50 sm:text-5xl">
+          <h1 className="mt-4 text-4xl font-medium leading-[0.95] tracking-[-0.055em] text-ink sm:text-5xl">
             {regeneratePathId
               ? 'Refine this learning path'
               : 'What do you want to learn?'}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-stone-400">
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-ink-muted">
             {regeneratePathId
               ? 'Edit the original goal and preferences, then submit to regenerate this path. Nothing is researched until you submit.'
               : 'Save your learning goal and preferences, then research a bounded sequence of real YouTube videos. Reloading a path never starts another model call.'}
           </p>
           {isCreating ? (
             <div
-              className="mt-7 max-w-2xl rounded-2xl border border-amber-200/15 bg-amber-300/[0.06] px-4 py-4 text-sm text-amber-50/90"
+              className="mt-7 max-w-2xl rounded-2xl border border-accent/40 bg-accent-soft px-4 py-4 text-sm text-ink/90"
               role="status"
               aria-live="polite"
             >
               <div className="flex items-center gap-3">
                 <span className="relative flex h-2.5 w-2.5 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-200/70" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-200" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-soft" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
                 </span>
                 <span>
                   {createPhase === 'saving'
@@ -558,11 +555,11 @@ function NewPathPageContent() {
                       <div
                         className={`h-1 rounded-full transition-colors duration-500 ${
                           index === researchBeat
-                            ? 'bg-amber-200 animate-pulse'
+                            ? 'bg-accent animate-pulse'
                             : 'bg-white/10'
                         }`}
                       />
-                      <span className="mt-2 block truncate text-[10px] uppercase tracking-[0.12em] text-stone-500">
+                      <span className="mt-2 block truncate text-[10px] uppercase tracking-[0.12em] text-ink-muted">
                         {index === 0
                           ? 'Discover'
                           : index === 1
@@ -579,24 +576,24 @@ function NewPathPageContent() {
 
         {showRegenerateError ? (
           <div
-            className="mb-10 max-w-3xl rounded-[1.5rem] border border-red-300/20 bg-red-300/5 p-5 sm:p-6"
+            className="mb-10 max-w-3xl rounded-xl border border-danger/30 bg-danger-soft p-5 sm:p-6"
             role="alert"
           >
-            <p className="text-sm text-red-100">
+            <p className="text-sm text-danger">
               {createError || 'Unable to load this path for regeneration.'}
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               {regeneratePathId ? (
                 <Link
                   href={`/paths/${regeneratePathId}`}
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-stone-200 transition hover:bg-white/[0.06]"
+                  className="rounded-md border border-line bg-transparent px-4 py-2 text-sm font-medium text-ink transition hover:bg-paper-2"
                 >
                   Back to path
                 </Link>
               ) : null}
               <Link
                 href="/paths/new"
-                className="rounded-full bg-stone-100 px-4 py-2 text-sm font-medium text-stone-950 transition hover:bg-white"
+                className="rounded-md bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-ink/90"
               >
                 Create a new path
               </Link>
@@ -604,21 +601,21 @@ function NewPathPageContent() {
           </div>
         ) : showRegenerateLoading ? (
           <div
-            className="mb-10 max-w-3xl rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 p-5 sm:p-6"
+            className="mb-10 max-w-3xl rounded-xl border border-line bg-white/70 p-5 sm:p-6"
             role="status"
             aria-live="polite"
           >
-            <p className="text-sm text-stone-300">
+            <p className="text-sm text-ink-muted">
               Loading your saved goal and preferences...
             </p>
           </div>
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="mb-10 max-w-3xl rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur sm:p-6"
+            className="mb-10 max-w-3xl rounded-xl border border-line bg-white/70 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur sm:p-6"
           >
             <label className="block" htmlFor="path-learning-goal">
-              <span className="text-sm font-medium text-stone-200">
+              <span className="text-sm font-medium text-ink">
                 Learning goal
               </span>
               <textarea
@@ -630,15 +627,13 @@ function NewPathPageContent() {
                 maxLength={500}
                 placeholder="e.g. Pass the CKA exam"
                 disabled={formLocked}
-                className="mt-2 w-full rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm text-stone-100 placeholder:text-stone-500 outline-none transition focus:border-amber-200/40 focus:bg-white/[0.055] disabled:opacity-60"
+                className="mt-2 w-full rounded-2xl border border-line bg-paper-2 px-4 py-3 text-sm text-ink placeholder:text-ink-muted outline-none transition focus:border-accent/40 focus:bg-paper-2 disabled:opacity-60"
               />
             </label>
 
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
               <label className="block" htmlFor="path-learning-level">
-                <span className="text-sm font-medium text-stone-200">
-                  Level
-                </span>
+                <span className="text-sm font-medium text-ink">Level</span>
                 <select
                   id="path-learning-level"
                   value={preferences.level}
@@ -660,9 +655,7 @@ function NewPathPageContent() {
               </label>
 
               <label className="block" htmlFor="path-max-video-duration">
-                <span className="text-sm font-medium text-stone-200">
-                  Max length
-                </span>
+                <span className="text-sm font-medium text-ink">Max length</span>
                 <select
                   id="path-max-video-duration"
                   value={durationSelectValue(
@@ -691,9 +684,7 @@ function NewPathPageContent() {
               </label>
 
               <label className="block" htmlFor="path-learning-style">
-                <span className="text-sm font-medium text-stone-200">
-                  Style
-                </span>
+                <span className="text-sm font-medium text-ink">Style</span>
                 <select
                   id="path-learning-style"
                   value={preferences.style}
@@ -714,7 +705,7 @@ function NewPathPageContent() {
                 </select>
               </label>
             </div>
-            <p className="mt-2 text-xs leading-5 text-stone-500">
+            <p className="mt-2 text-xs leading-5 text-ink-muted">
               Max length is the maximum duration per video. Level and style
               guide search and selection; the duration cap is enforced from
               verified YouTube metadata.
@@ -729,7 +720,7 @@ function NewPathPageContent() {
             <button
               type="submit"
               disabled={formLocked || !goal.trim()}
-              className="mt-5 rounded-full bg-stone-100 px-6 py-3 text-sm font-medium text-stone-950 transition hover:bg-white disabled:cursor-wait disabled:opacity-60"
+              className="mt-5 rounded-md bg-ink px-6 py-3 text-sm font-semibold text-paper transition hover:bg-ink/90 disabled:cursor-wait disabled:opacity-60"
             >
               {createPhase === 'saving'
                 ? regeneratePathId

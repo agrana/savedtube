@@ -25,13 +25,15 @@ This is the canonical list of unfinished, deferred, and deliberately pending Sav
 
 ## Product-direction follow-ups
 
+- [ ] Human visual review of the 2026-11-14 lit-studio redesign on path detail, watch, and paths list (desktop + phone); note leftover dark/amber residues on secondary surfaces if any.
+- [ ] Run auteur `systemscan` / `shoot.mjs` against live routes once a local or preview server is available (Playwright is now a devDependency).
 - [ ] Improve path-generation quality with clearer prerequisite and mastery heuristics.
 - [ ] Make stage purpose, expected outcome, and estimated effort more explicit.
 - [ ] Optionally let learners edit Level / Max length / Style after create without regenerating from scratch.
 - [ ] Consider a dedicated preferences column if background dual-use (legacy text vs structured JSON) becomes operationally awkward.
 - [ ] Map review slice 2 follow-up: human visual review of finished checkmarks + resume-at-zero vs unfinished resume on path map / watch sequence after the 2026-10-18 playback slice; celebrate cues remain out of scope.
 - [ ] Map review slice 3: restrained completion / progress celebration cues; separate implementation and human review gate.
-- [ ] Polish long desktop stage headings and cramped lesson metadata identified in slice 1 visual review.
+- [ ] Polish long desktop stage headings and cramped lesson metadata identified in slice 1 visual review (partially addressed by lit-studio type/spacing; re-check after human review).
 - [ ] Explore richer path-map relationships and navigation beyond the map-first sequential lesson spine.
 - [ ] Add stronger learner controls for stage ordering and video selection.
 - [ ] Add progress summaries and a daily learning queue.

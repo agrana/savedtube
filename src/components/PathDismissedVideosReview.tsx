@@ -79,11 +79,11 @@ export default function PathDismissedVideosReview({
     >
       <h2
         id="excluded-videos-heading"
-        className="text-xl font-medium tracking-[-0.03em] text-stone-100"
+        className="text-xl font-medium tracking-[-0.03em] text-ink"
       >
         Excluded from this path
       </h2>
-      <p className="text-sm text-stone-400">
+      <p className="text-sm text-ink-muted">
         These videos are excluded from the active sequence. Restore one to add
         it back and rebalance the path.
       </p>
@@ -96,15 +96,15 @@ export default function PathDismissedVideosReview({
           return (
             <li
               key={item.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-[1.25rem] border border-white/10 bg-[#10100d]/80 px-4 py-3"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-[1.25rem] border border-line bg-white/80 px-4 py-3"
             >
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-stone-100">
+                <p className="truncate text-sm font-medium text-ink">
                   {item.title}
                 </p>
-                <p className="mt-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-stone-500">
+                <p className="mt-1 text-xs font-semibold tracking-[0.04em] text-ink-muted">
                   {item.youtubeVideoId}
-                  <span className="mx-2 text-stone-600">·</span>
+                  <span className="mx-2 text-ink-muted">·</span>
                   {reasonLabel}
                 </p>
                 {error && (
@@ -117,7 +117,7 @@ export default function PathDismissedVideosReview({
                 type="button"
                 disabled={Boolean(restoringPathVideoId)}
                 onClick={() => void restore(item)}
-                className="rounded-full border border-amber-200/25 bg-amber-300/10 px-3 py-1.5 text-xs text-amber-50 disabled:opacity-40"
+                className="rounded-full border border-accent/40 bg-accent-soft px-3 py-1.5 text-xs text-ink disabled:opacity-40"
               >
                 {isRestoring ? 'Restoring…' : 'Restore'}
               </button>

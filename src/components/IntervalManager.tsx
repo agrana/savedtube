@@ -208,19 +208,19 @@ export function IntervalManager({
     <>
       {/* Side Panel */}
       <div
-        className={`fixed top-0 right-0 h-full w-full max-w-md border-l border-white/10 bg-[#10100d]/95 text-stone-100 shadow-2xl shadow-black/50 z-50 transform transition-transform duration-300 ease-in-out backdrop-blur-xl ${
+        className={`fixed top-0 right-0 h-full w-full max-w-md border-l border-line bg-white/80 text-ink shadow-sm z-50 transform transition-transform duration-300 ease-in-out backdrop-blur-xl ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div className="flex flex-col h-full">
           {/* Header */}
-          <div className="flex items-center justify-between p-6 border-b border-white/[0.06]">
-            <h2 className="text-xl font-medium tracking-[-0.03em] text-stone-50">
+          <div className="flex items-center justify-between p-6 border-b border-line">
+            <h2 className="text-xl font-medium tracking-[-0.03em] text-ink">
               Time Intervals
             </h2>
             <button
               onClick={onClose}
-              className="p-2 rounded-full border border-white/10 bg-white/[0.03] text-stone-300 transition hover:bg-white/[0.06] hover:text-stone-50"
+              className="p-2 rounded-md border border-line bg-transparent text-ink-muted transition hover:bg-paper-2 hover:text-ink"
               aria-label="Close panel"
             >
               <svg
@@ -242,10 +242,10 @@ export function IntervalManager({
           {/* Content */}
           <div className="flex-1 overflow-y-auto p-6 space-y-6">
             {/* Loop Toggle */}
-            <div className="flex items-center justify-between p-4 rounded-2xl border border-white/10 bg-white/[0.035]">
+            <div className="flex items-center justify-between p-4 rounded-2xl border border-line bg-paper-2">
               <div>
-                <h3 className="font-medium text-stone-100">Loop Intervals</h3>
-                <p className="text-sm text-stone-400">
+                <h3 className="font-medium text-ink">Loop Intervals</h3>
+                <p className="text-sm text-ink-muted">
                   Repeat intervals continuously
                 </p>
               </div>
@@ -253,8 +253,8 @@ export function IntervalManager({
                 onClick={() => onToggleLoop(!loopEnabled)}
                 className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
                   loopEnabled
-                    ? 'bg-amber-300/30 ring-1 ring-amber-200/30'
-                    : 'bg-white/[0.06] ring-1 ring-white/10'
+                    ? 'bg-accent-soft ring-1 ring-focus/80'
+                    : 'bg-paper-2 ring-1 ring-white/10'
                 }`}
               >
                 <span
@@ -267,13 +267,11 @@ export function IntervalManager({
 
             {/* Suggested practice intervals (path watch) */}
             {onGenerateSuggestions && (
-              <div className="p-4 rounded-2xl border border-white/10 bg-white/[0.035] space-y-3">
+              <div className="p-4 rounded-2xl border border-line bg-paper-2 space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <h3 className="font-medium text-stone-100">
-                      Suggested practice
-                    </h3>
-                    <p className="text-sm text-stone-400">
+                    <h3 className="font-medium text-ink">Suggested practice</h3>
+                    <p className="text-sm text-ink-muted">
                       Rank known YouTube chapter spans for this path video
                     </p>
                   </div>
@@ -281,7 +279,7 @@ export function IntervalManager({
                     type="button"
                     onClick={() => void onGenerateSuggestions()}
                     disabled={suggestionsState === 'loading'}
-                    className="rounded-full bg-amber-300/20 px-4 py-2 text-sm font-medium text-amber-50 ring-1 ring-amber-200/25 transition hover:bg-amber-300/30 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="rounded-full bg-accent-soft px-4 py-2 text-sm font-medium text-ink ring-1 ring-focus/80 transition hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {suggestionsState === 'loading'
                       ? 'Suggesting...'
@@ -289,12 +287,12 @@ export function IntervalManager({
                   </button>
                 </div>
                 {suggestionsMessage && (
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-sm text-stone-300">
+                  <div className="rounded-2xl border border-line bg-paper-2 p-3 text-sm text-ink-muted">
                     {suggestionsMessage}
                   </div>
                 )}
                 {suggestionsState === 'no_chapters' && (
-                  <p className="text-sm text-stone-400">
+                  <p className="text-sm text-ink-muted">
                     No usable chapters found. Mark intervals manually below —
                     the player still supports hand-made loops.
                   </p>
@@ -304,18 +302,18 @@ export function IntervalManager({
                     {suggestions.map((suggestion) => (
                       <li
                         key={suggestion.id}
-                        className="rounded-xl border border-white/10 bg-[#080806]/60 p-3"
+                        className="rounded-xl border border-line bg-paper/60 p-3"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <div className="truncate text-sm font-medium text-stone-100">
+                            <div className="truncate text-sm font-medium text-ink">
                               {suggestion.label}
                             </div>
-                            <div className="font-mono text-xs text-stone-400">
+                            <div className="font-mono text-xs text-ink-muted">
                               {formatTime(suggestion.startTime)} →{' '}
                               {formatTime(suggestion.endTime)}
                             </div>
-                            <p className="mt-1 text-xs text-stone-500">
+                            <p className="mt-1 text-xs text-ink-muted">
                               {suggestion.rationale}
                             </p>
                           </div>
@@ -328,7 +326,7 @@ export function IntervalManager({
                             onClick={() =>
                               void onAcceptSuggestion?.(suggestion.id)
                             }
-                            className="shrink-0 rounded-full border border-white/10 bg-stone-100 px-3 py-1 text-xs font-medium text-stone-950 hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+                            className="shrink-0 rounded-full border border-line bg-stone-100 px-3 py-1 text-xs font-medium text-paper hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             {suggestion.acceptedIntervalId
                               ? 'Accepted'
@@ -344,26 +342,26 @@ export function IntervalManager({
 
             {/* Import from YouTube */}
             {onImportFromYouTube && (
-              <div className="p-4 rounded-2xl border border-white/10 bg-white/[0.035] space-y-3">
+              <div className="p-4 rounded-2xl border border-line bg-paper-2 space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="font-medium text-stone-100">
+                    <h3 className="font-medium text-ink">
                       Import from YouTube
                     </h3>
-                    <p className="text-sm text-stone-400">
+                    <p className="text-sm text-ink-muted">
                       Use chapter timestamps from the video description
                     </p>
                   </div>
                   <button
                     onClick={handleImport}
                     disabled={isImporting}
-                    className="rounded-full bg-stone-100 px-4 py-2 text-sm font-medium text-stone-950 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                    className="rounded-md bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isImporting ? 'Importing...' : 'Import'}
                   </button>
                 </div>
                 {importError && (
-                  <div className="rounded-2xl border border-red-300/20 bg-red-300/10 p-3 text-sm text-red-100">
+                  <div className="rounded-2xl border border-danger/30 bg-danger-soft p-3 text-sm text-danger">
                     {importError}
                   </div>
                 )}
@@ -380,14 +378,14 @@ export function IntervalManager({
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-medium">Your Intervals</h3>
                 {intervals.length > 0 && (
-                  <span className="text-sm text-stone-400">
+                  <span className="text-sm text-ink-muted">
                     Total: {formatTime(totalWatchTime)}
                   </span>
                 )}
               </div>
 
               {intervals.length === 0 ? (
-                <div className="text-center py-8 text-stone-400">
+                <div className="text-center py-8 text-ink-muted">
                   <p className="mb-2">No intervals yet</p>
                   <p className="text-sm">Add your first interval below</p>
                 </div>
@@ -407,14 +405,14 @@ export function IntervalManager({
                       }}
                       className={`flex items-center justify-between p-3 rounded-lg transition-colors ${
                         interval.id === activeIntervalId
-                          ? 'bg-amber-300/15 ring-1 ring-amber-200/25'
-                          : 'bg-white/[0.035] hover:bg-white/[0.06]'
+                          ? 'bg-accent-soft ring-1 ring-focus/80'
+                          : 'bg-paper-2 hover:bg-paper-2'
                       } ${onSelectInterval ? 'cursor-pointer' : ''}`}
                       role={onSelectInterval ? 'button' : undefined}
                       tabIndex={onSelectInterval ? 0 : undefined}
                     >
                       <div className="flex min-w-0 flex-1 items-center space-x-3">
-                        <span className="text-sm text-stone-400">
+                        <span className="text-sm text-ink-muted">
                           #{index + 1}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -440,7 +438,7 @@ export function IntervalManager({
                                   }
                                 }}
                                 maxLength={100}
-                                className="min-w-0 flex-1 rounded-full border border-white/10 bg-[#080806] px-3 py-1 text-sm text-stone-100 outline-none focus:border-amber-200/40"
+                                className="min-w-0 flex-1 rounded-full border border-line bg-paper px-3 py-1 text-sm text-ink outline-none focus:border-accent/40"
                                 aria-label="Interval name"
                                 autoFocus
                               />
@@ -448,7 +446,7 @@ export function IntervalManager({
                                 type="button"
                                 onClick={() => saveRename(interval.id)}
                                 disabled={isRenaming}
-                                className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-950 hover:bg-white disabled:opacity-60"
+                                className="rounded-md bg-ink px-3 py-1 text-xs font-semibold text-paper hover:bg-ink/90 disabled:opacity-60"
                               >
                                 Save
                               </button>
@@ -456,7 +454,7 @@ export function IntervalManager({
                                 type="button"
                                 onClick={cancelRename}
                                 disabled={isRenaming}
-                                className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-1 text-xs font-medium text-stone-300 hover:bg-white/[0.06] disabled:opacity-60"
+                                className="rounded-md border border-line bg-transparent px-3 py-1 text-xs font-medium text-ink-muted hover:bg-paper-2 disabled:opacity-60"
                               >
                                 Cancel
                               </button>
@@ -472,7 +470,7 @@ export function IntervalManager({
                                   event.stopPropagation();
                                   beginRename(interval, index);
                                 }}
-                                className="rounded-full px-2 py-0.5 text-xs text-amber-100 hover:bg-amber-300/10"
+                                className="rounded-full px-2 py-0.5 text-xs text-ink hover:bg-accent-soft"
                                 aria-label={`Rename ${getIntervalDisplayName(
                                   interval,
                                   index
@@ -486,7 +484,7 @@ export function IntervalManager({
                             {formatTime(interval.startTime)} →{' '}
                             {formatTime(interval.endTime)}
                           </div>
-                          <div className="text-xs text-stone-500">
+                          <div className="text-xs text-ink-muted">
                             Duration:{' '}
                             {formatTime(interval.endTime - interval.startTime)}
                           </div>
@@ -497,7 +495,7 @@ export function IntervalManager({
                           event.stopPropagation();
                           handleDelete(interval.id);
                         }}
-                        className="p-2 rounded-full transition hover:bg-red-300/10"
+                        className="p-2 rounded-full transition hover:bg-danger-soft"
                         aria-label="Delete interval"
                       >
                         <svg
@@ -521,13 +519,11 @@ export function IntervalManager({
             </div>
 
             {/* Add Interval Form */}
-            <div className="border-t border-white/[0.06] pt-6">
-              <h3 className="font-medium mb-4 text-stone-100">
-                Add New Interval
-              </h3>
+            <div className="border-t border-line pt-6">
+              <h3 className="font-medium mb-4 text-ink">Add New Interval</h3>
 
               {error && (
-                <div className="mb-4 rounded-2xl border border-red-300/20 bg-red-300/10 p-3 text-sm text-red-100">
+                <div className="mb-4 rounded-2xl border border-danger/30 bg-danger-soft p-3 text-sm text-danger">
                   {error}
                 </div>
               )}
@@ -539,7 +535,7 @@ export function IntervalManager({
                     <label className="text-sm font-medium">Start Time</label>
                     <button
                       onClick={() => handleUseCurrentTime('start')}
-                      className="text-xs text-amber-100/80 hover:text-amber-100"
+                      className="text-xs text-ink-muted hover:text-ink"
                     >
                       Use current time ({formatTime(currentTime)})
                     </button>
@@ -551,9 +547,9 @@ export function IntervalManager({
                       placeholder="MM"
                       value={startMinutes}
                       onChange={(e) => setStartMinutes(e.target.value)}
-                      className="w-20 rounded-full border border-white/10 bg-white/[0.035] px-3 py-2 text-stone-100 outline-none focus:border-amber-200/40"
+                      className="w-20 rounded-md border border-line bg-transparent px-3 py-2 text-ink outline-none focus:border-accent/40"
                     />
-                    <span className="text-stone-500">:</span>
+                    <span className="text-ink-muted">:</span>
                     <input
                       type="number"
                       min="0"
@@ -561,7 +557,7 @@ export function IntervalManager({
                       placeholder="SS"
                       value={startSeconds}
                       onChange={(e) => setStartSeconds(e.target.value)}
-                      className="w-20 rounded-full border border-white/10 bg-white/[0.035] px-3 py-2 text-stone-100 outline-none focus:border-amber-200/40"
+                      className="w-20 rounded-md border border-line bg-transparent px-3 py-2 text-ink outline-none focus:border-accent/40"
                     />
                   </div>
                 </div>
@@ -572,7 +568,7 @@ export function IntervalManager({
                     <label className="text-sm font-medium">End Time</label>
                     <button
                       onClick={() => handleUseCurrentTime('end')}
-                      className="text-xs text-amber-100/80 hover:text-amber-100"
+                      className="text-xs text-ink-muted hover:text-ink"
                     >
                       Use current time ({formatTime(currentTime)})
                     </button>
@@ -584,9 +580,9 @@ export function IntervalManager({
                       placeholder="MM"
                       value={endMinutes}
                       onChange={(e) => setEndMinutes(e.target.value)}
-                      className="w-20 rounded-full border border-white/10 bg-white/[0.035] px-3 py-2 text-stone-100 outline-none focus:border-amber-200/40"
+                      className="w-20 rounded-md border border-line bg-transparent px-3 py-2 text-ink outline-none focus:border-accent/40"
                     />
-                    <span className="text-stone-500">:</span>
+                    <span className="text-ink-muted">:</span>
                     <input
                       type="number"
                       min="0"
@@ -594,7 +590,7 @@ export function IntervalManager({
                       placeholder="SS"
                       value={endSeconds}
                       onChange={(e) => setEndSeconds(e.target.value)}
-                      className="w-20 rounded-full border border-white/10 bg-white/[0.035] px-3 py-2 text-stone-100 outline-none focus:border-amber-200/40"
+                      className="w-20 rounded-md border border-line bg-transparent px-3 py-2 text-ink outline-none focus:border-accent/40"
                     />
                   </div>
                 </div>
@@ -603,7 +599,7 @@ export function IntervalManager({
                 <button
                   onClick={handleAddInterval}
                   disabled={isAdding}
-                  className="w-full rounded-full bg-stone-100 py-3 font-medium text-stone-950 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-md bg-ink py-3 font-semibold text-paper transition hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isAdding ? 'Adding...' : 'Add Interval'}
                 </button>

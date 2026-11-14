@@ -135,20 +135,20 @@ export default function Dashboard() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-24 w-24 border-b-2 border-amber-200"></div>
+      <div className="min-h-screen bg-paper text-ink flex items-center justify-center">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-line border-t-accent"></div>
       </div>
     );
   }
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center px-5">
-        <div className="rounded-[2rem] border border-white/10 bg-[#10100d]/90 p-8 text-center shadow-2xl shadow-black/50">
-          <h1 className="text-2xl font-medium tracking-[-0.03em] text-stone-50 mb-4">
+      <div className="min-h-screen bg-paper text-ink flex items-center justify-center px-5">
+        <div className="rounded-xl border border-line bg-white/70 p-8 text-center shadow-sm">
+          <h1 className="text-2xl font-medium tracking-[-0.03em] text-ink mb-4">
             Access Denied
           </h1>
-          <p className="text-stone-400">
+          <p className="text-ink-muted">
             Please sign in to access the dashboard.
           </p>
         </div>
@@ -158,15 +158,15 @@ export default function Dashboard() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center px-5">
-        <div className="rounded-[2rem] border border-red-300/20 bg-[#10100d]/90 p-8 text-center shadow-2xl shadow-black/50">
-          <h1 className="text-2xl font-medium tracking-[-0.03em] text-red-100 mb-4">
+      <div className="min-h-screen bg-paper text-ink flex items-center justify-center px-5">
+        <div className="rounded-xl border border-danger/30 bg-white/70 p-8 text-center shadow-sm">
+          <h1 className="text-2xl font-medium tracking-[-0.03em] text-danger mb-4">
             Error
           </h1>
-          <p className="text-red-200/80 mb-5">{error}</p>
+          <p className="text-danger mb-5">{error}</p>
           <button
             onClick={() => signOut({ callbackUrl: '/' })}
-            className="rounded-full bg-stone-100 px-5 py-2.5 text-sm font-medium text-stone-950 transition hover:bg-white"
+            className="rounded-md bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-ink/90"
           >
             Sign out
           </button>
@@ -176,20 +176,17 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#080806] text-stone-100">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(circle_at_50%_0%,rgba(245,158,11,0.16),transparent_42%),linear-gradient(180deg,rgba(255,255,255,0.045),transparent_55%)]" />
-      <div className="pointer-events-none absolute left-1/2 top-20 h-[1px] w-[78vw] -translate-x-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
-      <nav className="relative z-10 border-b border-white/[0.06] bg-[#080806]/70 backdrop-blur-xl">
+    <div className="relative min-h-screen overflow-hidden bg-paper text-ink">
+      <nav className="relative z-10 border-b border-line bg-paper/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
           <div className="flex items-center gap-4">
-            <Logo size="lg" variant="white" showText={true} />
-            <span className="hidden rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] text-amber-100/80 sm:inline-flex">
+            <Logo size="lg" variant="ink" showText={true} />
+            <span className="hidden rounded-md border border-line bg-transparent px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] text-ink-muted sm:inline-flex">
               Legacy playlist library
             </span>
             <Link
               href="/paths"
-              className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-stone-200 transition hover:bg-white/[0.06] hover:text-stone-50"
+              className="rounded-md border border-line bg-transparent px-4 py-2 text-sm font-medium text-ink transition hover:bg-paper-2 hover:text-ink"
             >
               Learning paths
             </Link>
@@ -198,20 +195,20 @@ export default function Dashboard() {
             <div className="hidden items-center gap-3 sm:flex">
               {session.user?.image && (
                 <Image
-                  className="h-8 w-8 rounded-full border border-white/10"
+                  className="h-8 w-8 rounded-full border border-line"
                   src={session.user.image}
                   alt={session.user.name || 'User'}
                   width={32}
                   height={32}
                 />
               )}
-              <span className="max-w-36 truncate text-sm font-medium text-stone-300">
+              <span className="max-w-36 truncate text-sm font-medium text-ink-muted">
                 {session.user?.name}
               </span>
             </div>
             <button
               onClick={() => signOut({ callbackUrl: '/' })}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-stone-200 transition hover:bg-white/[0.06] hover:text-stone-50"
+              className="rounded-md border border-line bg-transparent px-4 py-2 text-sm font-medium text-ink transition hover:bg-paper-2 hover:text-ink"
             >
               Sign out
             </button>
@@ -221,20 +218,20 @@ export default function Dashboard() {
 
       <main className="relative z-10 mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
         <section className="mb-9 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.28em] text-amber-100/70">
+          <p className="text-xs font-semibold tracking-[0.04em] text-ink-muted">
             Legacy playlist library
           </p>
-          <h1 className="mt-4 text-4xl font-medium leading-[0.95] tracking-[-0.055em] text-stone-50 sm:text-5xl">
-            Revisit your imported playlists and focused practice sessions.
+          <h1 className="mt-4 text-4xl font-medium leading-[0.95] tracking-[-0.055em] text-ink sm:text-5xl">
+            Revisit your imported playlists.
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-stone-400">
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-ink-muted">
             This preserved library keeps the earlier playlist workflow available
             while learning paths remain the primary SavedTube experience.
           </p>
         </section>
 
         {/* Search and Visibility Controls */}
-        <div className="mb-8 rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur sm:p-5">
+        <div className="mb-8 rounded-xl border border-line bg-white/70 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur sm:p-5">
           {/* Search Bar */}
           <form
             onSubmit={handleSearch}
@@ -245,7 +242,7 @@ export default function Dashboard() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search playlists..."
-              className="flex-1 rounded-full border border-white/10 bg-white/[0.035] px-5 py-3 text-sm text-stone-100 placeholder:text-stone-500 outline-none transition focus:border-amber-200/40 focus:bg-white/[0.055]"
+              className="flex-1 rounded-md border border-line bg-transparent px-5 py-3 text-sm text-ink placeholder:text-ink-muted outline-none transition focus:border-accent/40 focus:bg-paper-2"
               style={{
                 WebkitAppearance: 'none',
                 MozAppearance: 'none',
@@ -255,7 +252,7 @@ export default function Dashboard() {
             <button
               type="submit"
               disabled={isLoadingPlaylists}
-              className="rounded-full bg-stone-100 px-6 py-3 text-sm font-medium text-stone-950 transition hover:bg-white disabled:cursor-wait disabled:opacity-60"
+              className="rounded-md bg-ink px-6 py-3 text-sm font-semibold text-paper transition hover:bg-ink/90 disabled:cursor-wait disabled:opacity-60"
             >
               {isLoadingPlaylists ? 'Searching...' : 'Search'}
             </button>
@@ -267,8 +264,8 @@ export default function Dashboard() {
               onClick={() => setShowHidden(false)}
               className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                 !showHidden
-                  ? 'bg-amber-300/15 text-amber-100 ring-1 ring-amber-200/25'
-                  : 'bg-white/[0.035] text-stone-400 ring-1 ring-white/10 hover:bg-white/[0.06] hover:text-stone-100'
+                  ? 'bg-accent-soft text-ink ring-1 ring-focus/80'
+                  : 'bg-paper-2 text-ink-muted ring-1 ring-white/10 hover:bg-paper-2 hover:text-ink'
               }`}
             >
               Visible Playlists (
@@ -282,8 +279,8 @@ export default function Dashboard() {
               onClick={() => setShowHidden(true)}
               className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                 showHidden
-                  ? 'bg-amber-300/15 text-amber-100 ring-1 ring-amber-200/25'
-                  : 'bg-white/[0.035] text-stone-400 ring-1 ring-white/10 hover:bg-white/[0.06] hover:text-stone-100'
+                  ? 'bg-accent-soft text-ink ring-1 ring-focus/80'
+                  : 'bg-paper-2 text-ink-muted ring-1 ring-white/10 hover:bg-paper-2 hover:text-ink'
               }`}
             >
               Hidden Playlists ({hiddenPlaylistIds.length})
@@ -294,7 +291,7 @@ export default function Dashboard() {
         {/* Playlists Grid */}
         {isLoadingPlaylists ? (
           <div className="flex justify-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-200"></div>
+            <div className="h-10 w-10 animate-spin rounded-full border-2 border-line border-t-accent"></div>
           </div>
         ) : visiblePlaylists.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -303,7 +300,7 @@ export default function Dashboard() {
               return (
                 <div
                   key={playlist.id}
-                  className={`group overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 shadow-2xl shadow-black/30 transition duration-200 hover:-translate-y-0.5 hover:border-amber-200/25 ${
+                  className={`group overflow-hidden rounded-xl border border-line bg-white/70 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-accent/40 ${
                     isHidden ? 'opacity-60' : ''
                   }`}
                 >
@@ -318,13 +315,13 @@ export default function Dashboard() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                     </div>
                     <div className="p-5">
-                      <h3 className="line-clamp-2 font-medium tracking-[-0.02em] text-stone-100">
+                      <h3 className="line-clamp-2 font-medium tracking-[-0.02em] text-ink">
                         {playlist.snippet.title}
                       </h3>
-                      <p className="mt-3 text-sm text-stone-400">
+                      <p className="mt-3 text-sm text-ink-muted">
                         {playlist.snippet.channelTitle}
                       </p>
-                      <p className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-amber-100/60">
+                      <p className="mt-2 text-xs font-semibold tracking-[0.04em] text-ink-muted">
                         {playlist.contentDetails.itemCount} videos
                       </p>
                     </div>
@@ -340,7 +337,7 @@ export default function Dashboard() {
                       className={`w-full rounded-full border px-4 py-2.5 text-sm font-medium transition ${
                         isHidden
                           ? 'border-emerald-200/25 bg-emerald-300/10 text-emerald-100 hover:bg-emerald-300/15'
-                          : 'border-white/10 bg-white/[0.035] text-stone-300 hover:bg-white/[0.06] hover:text-stone-100'
+                          : 'border-line bg-paper-2 text-ink-muted hover:bg-paper-2 hover:text-ink'
                       }`}
                       title={isHidden ? 'Show playlist' : 'Hide playlist'}
                     >
@@ -352,11 +349,11 @@ export default function Dashboard() {
             })}
           </div>
         ) : (
-          <div className="rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 px-6 py-14 text-center">
-            <h3 className="text-lg font-medium text-stone-100 mb-2">
+          <div className="rounded-xl border border-line bg-white/70 px-6 py-14 text-center">
+            <h3 className="text-lg font-medium text-ink mb-2">
               {showHidden ? 'No hidden playlists' : 'No playlists found'}
             </h3>
-            <p className="text-stone-400">
+            <p className="text-ink-muted">
               {searchQuery
                 ? 'Try a different search term.'
                 : showHidden

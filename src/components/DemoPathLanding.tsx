@@ -64,7 +64,7 @@ function GoogleSignInButton() {
 
         signIn('google', { callbackUrl: PATHS_CALLBACK_URL });
       }}
-      className="group inline-flex items-center justify-center gap-3 rounded-full border border-white/10 bg-stone-100 px-6 py-3 text-sm font-medium text-stone-950 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_16px_60px_rgba(0,0,0,0.45)] transition duration-200 hover:bg-white hover:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_20px_80px_rgba(245,158,11,0.12)] disabled:cursor-wait disabled:opacity-70"
+      className="group inline-flex items-center justify-center gap-3 rounded-md bg-ink px-6 py-3 text-sm font-semibold text-paper transition duration-200 hover:bg-ink/90 disabled:cursor-wait disabled:opacity-70"
     >
       <GoogleIcon />
       {isCheckingSession
@@ -72,7 +72,7 @@ function GoogleSignInButton() {
         : isSignedIn
           ? 'Go to your paths'
           : 'Build your own path'}
-      <span className="text-stone-500 transition group-hover:translate-x-0.5">
+      <span className="text-ink-muted transition group-hover:translate-x-0.5">
         →
       </span>
     </button>
@@ -185,13 +185,13 @@ export default function DemoPathLanding() {
       className="relative z-10 mx-auto max-w-7xl px-5 pb-20 sm:px-8"
     >
       <div className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.28em] text-amber-100/80">
+        <p className="text-xs font-semibold tracking-[0.04em] text-ink-muted">
           Public demo
         </p>
-        <h1 className="mt-4 text-5xl font-medium leading-[0.95] tracking-[-0.055em] text-stone-50 sm:text-6xl lg:text-7xl">
+        <h1 className="mt-4 text-5xl font-medium leading-[0.95] tracking-[-0.055em] text-ink sm:text-6xl lg:text-7xl">
           {DEMO_PATH_SLOGAN}
         </h1>
-        <p className="mt-7 max-w-2xl text-lg leading-8 text-stone-400 sm:text-xl">
+        <p className="mt-7 max-w-2xl text-lg leading-8 text-ink-muted sm:text-xl">
           Try a curated path for &ldquo;{fixture.goal}&rdquo; — map, sequence,
           and a real YouTube lesson. No account required. Sign in when you want
           to generate and save your own path.
@@ -200,7 +200,7 @@ export default function DemoPathLanding() {
           <GoogleSignInButton />
           <a
             href="#demo-player"
-            className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.03] px-6 py-3 text-sm font-medium text-stone-200 transition hover:bg-white/[0.06]"
+            className="inline-flex items-center justify-center rounded-md border border-line bg-transparent px-6 py-3 text-sm font-medium text-ink transition hover:bg-paper-2"
           >
             Watch the demo
           </a>
@@ -219,7 +219,7 @@ export default function DemoPathLanding() {
         />
 
         <div id="demo-player" className="mx-auto max-w-4xl space-y-5">
-          <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#10100d] shadow-2xl shadow-black/40">
+          <div className="overflow-hidden rounded-xl border border-line bg-white shadow-sm">
             {selectedVideo ? (
               <YouTubePlayer
                 key={selectedVideo.id}
@@ -227,7 +227,7 @@ export default function DemoPathLanding() {
                 onError={() => handleUnavailable()}
               />
             ) : (
-              <div className="flex aspect-video items-center justify-center bg-[#10100d] px-6 text-center text-stone-400">
+              <div className="flex aspect-video items-center justify-center bg-white px-6 text-center text-ink-muted">
                 {playableCount === 0
                   ? 'Demo videos are temporarily unavailable.'
                   : 'Select a lesson from the path map.'}
@@ -236,29 +236,29 @@ export default function DemoPathLanding() {
           </div>
 
           {selectedVideo ? (
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] px-5 py-5 sm:px-6">
+            <div className="rounded-xl border border-line bg-paper-2 px-5 py-5 sm:px-6">
               <div className="flex items-start justify-between gap-4">
-                <p className="min-w-0 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-100/70">
+                <p className="min-w-0 text-[10px] font-semibold tracking-[0.04em] text-ink-muted">
                   {fixture.pathTitle}
                 </p>
                 {lessonOrdinal !== null && lessonTotal > 0 ? (
                   <p
-                    className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500"
+                    className="shrink-0 text-[10px] font-semibold tracking-[0.04em] text-ink-muted"
                     aria-label={`Lesson ${lessonOrdinal} of ${lessonTotal}`}
                   >
                     {lessonOrdinal}/{lessonTotal}
                   </p>
                 ) : null}
               </div>
-              <h2 className="mt-3 text-lg font-medium leading-snug tracking-[-0.02em] text-stone-50 sm:text-xl">
+              <h2 className="mt-3 text-lg font-medium leading-snug tracking-[-0.02em] text-ink sm:text-xl">
                 {selectedVideo.title}
               </h2>
-              <p className="mt-1.5 text-sm text-stone-500">
+              <p className="mt-1.5 text-sm text-ink-muted">
                 {selectedVideo.channelTitle}
               </p>
               {selectedStage ? (
-                <p className="mt-4 max-w-prose text-sm leading-6 text-stone-400">
-                  <span className="text-stone-300">
+                <p className="mt-4 max-w-prose text-sm leading-6 text-ink-muted">
+                  <span className="text-ink-muted">
                     Stage {selectedStage.position + 1}: {selectedStage.title}.
                   </span>{' '}
                   {selectedStage.learningObjective}
@@ -269,7 +269,7 @@ export default function DemoPathLanding() {
                   type="button"
                   disabled={!previous}
                   onClick={() => previous && handleSelect(previous.id)}
-                  className="rounded-full border border-white/10 px-4 py-2 text-sm text-stone-200 transition hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080806] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-full border border-line px-4 py-2 text-sm text-ink transition hover:bg-paper-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Previous
                 </button>
@@ -277,7 +277,7 @@ export default function DemoPathLanding() {
                   type="button"
                   disabled={!next}
                   onClick={() => next && handleSelect(next.id)}
-                  className="rounded-full border border-white/10 px-4 py-2 text-sm text-stone-200 transition hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080806] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-full border border-line px-4 py-2 text-sm text-ink transition hover:bg-paper-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Next
                 </button>
@@ -288,7 +288,7 @@ export default function DemoPathLanding() {
           {playerError ? (
             <p
               role="status"
-              className="rounded-xl border border-amber-200/20 bg-amber-300/10 px-4 py-3 text-sm text-amber-50"
+              className="rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 text-sm text-ink"
             >
               {playerError}
             </p>

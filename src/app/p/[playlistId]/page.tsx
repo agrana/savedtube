@@ -287,23 +287,23 @@ export default function PlaylistPage() {
 
   if (status === 'loading' || isLoading) {
     return (
-      <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-24 w-24 border-b-2 border-amber-200"></div>
+      <div className="min-h-screen bg-paper text-ink flex items-center justify-center">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-line border-t-accent"></div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#080806] text-stone-100 flex items-center justify-center px-5">
-        <div className="rounded-[2rem] border border-red-300/20 bg-[#10100d]/90 p-8 text-center shadow-2xl shadow-black/50">
-          <h1 className="text-2xl font-medium tracking-[-0.03em] text-red-100 mb-4">
+      <div className="min-h-screen bg-paper text-ink flex items-center justify-center px-5">
+        <div className="rounded-xl border border-danger/30 bg-white/70 p-8 text-center shadow-sm">
+          <h1 className="text-2xl font-medium tracking-[-0.03em] text-danger mb-4">
             Error
           </h1>
-          <p className="text-red-200/80 mb-5">{error}</p>
+          <p className="text-danger mb-5">{error}</p>
           <Link
             href="/dashboard"
-            className="rounded-full bg-stone-100 px-5 py-2.5 text-sm font-medium text-stone-950 transition hover:bg-white"
+            className="rounded-md bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-ink/90"
           >
             Back to Dashboard
           </Link>
@@ -313,35 +313,32 @@ export default function PlaylistPage() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#080806] text-stone-100">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(circle_at_50%_0%,rgba(245,158,11,0.16),transparent_42%),linear-gradient(180deg,rgba(255,255,255,0.045),transparent_55%)]" />
-      <div className="pointer-events-none absolute left-1/2 top-20 h-[1px] w-[78vw] -translate-x-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
-      <nav className="relative z-10 border-b border-white/[0.06] bg-[#080806]/70 backdrop-blur-xl">
+    <div className="relative min-h-screen overflow-hidden bg-paper text-ink">
+      <nav className="relative z-10 border-b border-line bg-paper/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
           <div className="flex items-center gap-4">
             <Link
               href="/dashboard"
-              className="hidden rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-sm font-medium text-stone-300 transition hover:bg-white/[0.06] hover:text-stone-50 sm:inline-flex"
+              className="hidden rounded-md border border-line bg-transparent px-3 py-2 text-sm font-medium text-ink-muted transition hover:bg-paper-2 hover:text-ink sm:inline-flex"
             >
               ← Playlists
             </Link>
-            <Logo size="lg" variant="white" showText={true} />
-            <span className="hidden rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] text-amber-100/80 lg:inline-flex">
+            <Logo size="lg" variant="ink" showText={true} />
+            <span className="hidden rounded-md border border-line bg-transparent px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] text-ink-muted lg:inline-flex">
               Playlist
             </span>
           </div>
           <div className="flex items-center gap-3">
             {session?.user?.image && (
               <Image
-                className="h-8 w-8 rounded-full border border-white/10"
+                className="h-8 w-8 rounded-full border border-line"
                 src={session.user.image}
                 alt={session.user.name || 'User'}
                 width={32}
                 height={32}
               />
             )}
-            <span className="hidden max-w-36 truncate text-sm font-medium text-stone-300 sm:inline">
+            <span className="hidden max-w-36 truncate text-sm font-medium text-ink-muted sm:inline">
               {session?.user?.name}
             </span>
           </div>
@@ -350,24 +347,24 @@ export default function PlaylistPage() {
 
       <main className="relative z-10 mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
         <section className="mb-9 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.28em] text-amber-100/70">
+          <p className="text-xs font-semibold tracking-[0.04em] text-ink-muted">
             Playlist practice room
           </p>
-          <h1 className="mt-4 text-4xl font-medium leading-[0.95] tracking-[-0.055em] text-stone-50 sm:text-5xl">
+          <h1 className="mt-4 text-4xl font-medium leading-[0.95] tracking-[-0.055em] text-ink sm:text-5xl">
             Arrange the lesson path before you start looping.
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-stone-400">
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-ink-muted">
             Sort, add, remove, and open videos without leaving the warm studio
             language from the landing page.
           </p>
         </section>
 
-        <div className="mb-8 space-y-4 rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur sm:p-5">
+        <div className="mb-8 space-y-4 rounded-xl border border-line bg-white/70 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur sm:p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <label
                 htmlFor="sort-mode"
-                className="text-sm font-medium text-stone-300"
+                className="text-sm font-medium text-ink-muted"
               >
                 Sort
               </label>
@@ -377,7 +374,7 @@ export default function PlaylistPage() {
                 onChange={(event) =>
                   setSortMode(event.target.value as SortMode)
                 }
-                className="rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 text-sm text-stone-100 outline-none transition focus:border-amber-200/40 focus:bg-white/[0.055]"
+                className="rounded-md border border-line bg-transparent px-4 py-2 text-sm text-ink outline-none transition focus:border-accent/40 focus:bg-paper-2"
               >
                 <option value="custom">Custom order</option>
                 <option value="date_desc">Date (newest first)</option>
@@ -386,7 +383,7 @@ export default function PlaylistPage() {
                 <option value="alpha_desc">Alphabetical (Z-A)</option>
               </select>
             </div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-amber-100/60">
+            <p className="text-xs font-semibold tracking-[0.04em] text-ink-muted">
               Total videos shown: {items.length}
             </p>
           </div>
@@ -400,20 +397,20 @@ export default function PlaylistPage() {
               value={videoUrl}
               onChange={(event) => setVideoUrl(event.target.value)}
               placeholder="Add video by YouTube URL"
-              className="flex-1 rounded-full border border-white/10 bg-white/[0.035] px-5 py-3 text-sm text-stone-100 placeholder:text-stone-500 outline-none transition focus:border-amber-200/40 focus:bg-white/[0.055]"
+              className="flex-1 rounded-md border border-line bg-transparent px-5 py-3 text-sm text-ink placeholder:text-ink-muted outline-none transition focus:border-accent/40 focus:bg-paper-2"
               required
             />
             <button
               type="submit"
               disabled={isApplyingEdit}
-              className="rounded-full bg-stone-100 px-6 py-3 text-sm font-medium text-stone-950 transition hover:bg-white disabled:cursor-wait disabled:opacity-60"
+              className="rounded-md bg-ink px-6 py-3 text-sm font-semibold text-paper transition hover:bg-ink/90 disabled:cursor-wait disabled:opacity-60"
             >
               Add video
             </button>
           </form>
 
           {editError && (
-            <div className="rounded-2xl border border-red-300/20 bg-red-300/10 px-4 py-3 text-sm text-red-100">
+            <div className="rounded-2xl border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
               {editError}
             </div>
           )}
@@ -435,7 +432,7 @@ export default function PlaylistPage() {
               return (
                 <div
                   key={item.id}
-                  className={`grid gap-4 rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 p-4 shadow-2xl shadow-black/20 transition duration-200 hover:border-amber-200/25 sm:grid-cols-[8rem_1fr_auto] sm:items-center ${
+                  className={`grid gap-4 rounded-xl border border-line bg-white/70 p-4 shadow-sm transition duration-200 hover:border-accent/40 sm:grid-cols-[8rem_1fr_auto] sm:items-center ${
                     watched ? 'opacity-60' : ''
                   }`}
                 >
@@ -453,13 +450,13 @@ export default function PlaylistPage() {
                   </div>
 
                   <div className="min-w-0">
-                    <h3 className="truncate text-lg font-medium tracking-[-0.02em] text-stone-100">
+                    <h3 className="truncate text-lg font-medium tracking-[-0.02em] text-ink">
                       {item.snippet.title}
                     </h3>
-                    <p className="mt-1 text-sm text-stone-400">
+                    <p className="mt-1 text-sm text-ink-muted">
                       {item.snippet.channelTitle || 'Unknown Channel'}
                     </p>
-                    <p className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-stone-500">
+                    <p className="mt-2 text-xs font-semibold tracking-[0.04em] text-ink-muted">
                       {item.snippet.publishedAt
                         ? new Date(
                             item.snippet.publishedAt
@@ -474,7 +471,7 @@ export default function PlaylistPage() {
                         <button
                           onClick={() => moveItem(index, -1)}
                           disabled={index === 0 || isApplyingEdit}
-                          className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-2 text-stone-300 transition hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40"
+                          className="rounded-md border border-line bg-transparent px-3 py-2 text-ink-muted transition hover:bg-paper-2 disabled:cursor-not-allowed disabled:opacity-40"
                           title="Move up"
                         >
                           ↑
@@ -484,7 +481,7 @@ export default function PlaylistPage() {
                           disabled={
                             index === items.length - 1 || isApplyingEdit
                           }
-                          className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-2 text-stone-300 transition hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40"
+                          className="rounded-md border border-line bg-transparent px-3 py-2 text-ink-muted transition hover:bg-paper-2 disabled:cursor-not-allowed disabled:opacity-40"
                           title="Move down"
                         >
                           ↓
@@ -497,7 +494,7 @@ export default function PlaylistPage() {
                       className={`rounded-full border px-3 py-2 transition ${
                         watched
                           ? 'border-emerald-200/25 bg-emerald-300/10 text-emerald-100 hover:bg-emerald-300/15'
-                          : 'border-white/10 bg-white/[0.035] text-stone-300 hover:bg-white/[0.06]'
+                          : 'border-line bg-paper-2 text-ink-muted hover:bg-paper-2'
                       }`}
                       title={watched ? 'Mark as unwatched' : 'Mark as watched'}
                     >
@@ -533,7 +530,7 @@ export default function PlaylistPage() {
                     <button
                       onClick={() => removeVideo(videoId)}
                       disabled={isApplyingEdit}
-                      className="rounded-full border border-red-300/20 bg-red-300/10 px-4 py-2 text-sm font-medium text-red-100 transition hover:bg-red-300/15 disabled:opacity-50"
+                      className="rounded-full border border-danger/30 bg-danger-soft px-4 py-2 text-sm font-medium text-danger transition hover:bg-danger-soft disabled:opacity-50"
                       title="Remove from this playlist view"
                     >
                       Remove
@@ -541,7 +538,7 @@ export default function PlaylistPage() {
 
                     <Link
                       href={`/watch/${videoId}?playlistId=${playlistId}`}
-                      className="rounded-full bg-stone-100 px-5 py-2 text-sm font-medium text-stone-950 transition hover:bg-white"
+                      className="rounded-md bg-ink px-5 py-2 text-sm font-semibold text-paper transition hover:bg-ink/90"
                     >
                       Watch
                     </Link>
@@ -551,11 +548,11 @@ export default function PlaylistPage() {
             })}
           </div>
         ) : (
-          <div className="rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 px-6 py-14 text-center">
-            <h3 className="text-lg font-medium text-stone-100 mb-2">
+          <div className="rounded-xl border border-line bg-white/70 px-6 py-14 text-center">
+            <h3 className="text-lg font-medium text-ink mb-2">
               No videos found
             </h3>
-            <p className="text-stone-400">
+            <p className="text-ink-muted">
               This playlist appears to be empty or all items were removed.
             </p>
           </div>

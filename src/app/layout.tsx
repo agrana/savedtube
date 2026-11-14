@@ -1,15 +1,24 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Source_Sans_3, Syne } from 'next/font/google';
 import './globals.css';
 import Providers from '@/components/Providers';
 import Footer from '@/components/Footer';
 
-const inter = Inter({ subsets: ['latin'] });
+const sourceSans = Source_Sans_3({
+  subsets: ['latin'],
+  variable: '--font-source-sans',
+  display: 'swap',
+});
+
+const syne = Syne({
+  subsets: ['latin'],
+  variable: '--font-syne',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'SavedTube - Learning Paths',
-  description:
-    'Turn a learning goal into a guided path of YouTube lessons and focused practice.',
+  description: 'Turn a learning goal into a guided path of video lessons.',
   icons: {
     icon: [
       {
@@ -31,7 +40,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.className} flex flex-col min-h-screen`}
+        className={`${sourceSans.variable} ${syne.variable} font-sans flex flex-col min-h-screen bg-paper text-ink antialiased`}
         suppressHydrationWarning
       >
         <Providers>

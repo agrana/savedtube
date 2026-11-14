@@ -44,7 +44,7 @@ describe('authenticated home and paths dashboard source contract', () => {
     assert.match(dashboard, /href="\/paths\/new"/);
     assert.match(dashboard, /path\.display_path/);
     assert.match(dashboard, /path\.display_objective/);
-    assert.match(dashboard, /No paths yet/);
+    assert.match(dashboard, /No learning paths yet/);
     assert.match(dashboard, /Could not load paths/);
     assert.doesNotMatch(dashboard, /Create and research/);
   });

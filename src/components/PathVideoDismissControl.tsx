@@ -118,7 +118,7 @@ export default function PathVideoDismissControl({
           setOpen((prev) => !prev);
           setError(null);
         }}
-        className="rounded-full border border-red-300/25 px-2.5 py-1 text-xs text-red-100 disabled:opacity-40"
+        className="rounded-full border border-danger/30 px-2.5 py-1 text-xs text-danger disabled:opacity-40"
       >
         Exclude
       </button>
@@ -129,15 +129,15 @@ export default function PathVideoDismissControl({
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="absolute right-0 z-20 mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-white/10 bg-[#141410] p-4 shadow-lg shadow-black/40"
+          className="absolute right-0 z-20 mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-line bg-[#141410] p-4 shadow-lg shadow-black/40"
         >
           <p
             id={titleId}
-            className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-stone-500"
+            className="text-xs font-semibold tracking-[0.04em] text-ink-muted"
           >
             Exclude from this path
           </p>
-          <p className="mt-2 text-sm text-stone-300">
+          <p className="mt-2 text-sm text-ink-muted">
             {videoTitle
               ? `Remove “${videoTitle}” and keep it out when this path is rebuilt.`
               : 'Remove this video and keep it out when this path is rebuilt.'}
@@ -148,7 +148,7 @@ export default function PathVideoDismissControl({
             {PATH_VIDEO_DISMISSAL_REASON_OPTIONS.map((option) => (
               <label
                 key={option.reason}
-                className="flex cursor-pointer items-start gap-2 text-sm text-stone-200"
+                className="flex cursor-pointer items-start gap-2 text-sm text-ink"
               >
                 <input
                   type="radio"
@@ -163,7 +163,7 @@ export default function PathVideoDismissControl({
             ))}
           </fieldset>
 
-          <label className="mt-4 flex cursor-pointer items-start gap-2 text-sm text-stone-300">
+          <label className="mt-4 flex cursor-pointer items-start gap-2 text-sm text-ink-muted">
             <input
               type="checkbox"
               checked={broaderFeedback}
@@ -185,7 +185,7 @@ export default function PathVideoDismissControl({
               type="button"
               disabled={isSubmitting || !reason}
               onClick={() => void submit()}
-              className="rounded-full border border-red-300/30 bg-red-300/10 px-3 py-1.5 text-xs text-red-50 disabled:opacity-40"
+              className="rounded-full border border-danger/30 bg-danger-soft px-3 py-1.5 text-xs text-danger disabled:opacity-40"
             >
               {isSubmitting ? 'Excluding…' : 'Confirm exclude'}
             </button>
@@ -193,7 +193,7 @@ export default function PathVideoDismissControl({
               type="button"
               disabled={isSubmitting}
               onClick={close}
-              className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-stone-300 disabled:opacity-40"
+              className="rounded-full border border-line px-3 py-1.5 text-xs text-ink-muted disabled:opacity-40"
             >
               Cancel
             </button>

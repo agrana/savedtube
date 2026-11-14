@@ -34,43 +34,43 @@ export type PathMapProps = BuildPathPresentationInput & {
 };
 
 const FOCUS_RING =
-  'outline-none transition motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-amber-200/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080806]';
+  'studio-focus outline-none transition motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
 
 const STAGE_HEADING =
-  'absolute box-border flex items-center gap-2 overflow-hidden rounded-md px-1.5 text-left outline-none transition motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-amber-200/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080806]';
+  'absolute box-border flex items-center gap-2 overflow-hidden rounded-md px-1.5 text-left outline-none transition motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
 
 const LESSON_BASE =
-  'absolute box-border overflow-hidden rounded-xl border px-3 py-2 text-left outline-none transition motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-amber-200/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080806]';
+  'absolute box-border overflow-hidden rounded-lg border px-3 py-2 text-left outline-none transition motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-focus/80 focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
 
 function stageHeadingClassName(
   node: Extract<PathMapNode, { kind: 'stage' }>
 ): string {
   if (node.isCurrent) {
-    return `${STAGE_HEADING} text-amber-100/90 hover:text-amber-50`;
+    return `${STAGE_HEADING} text-ink hover:text-ink`;
   }
   if (node.completed) {
-    return `${STAGE_HEADING} text-stone-400 hover:text-stone-200`;
+    return `${STAGE_HEADING} text-ink-muted hover:text-ink`;
   }
-  return `${STAGE_HEADING} text-stone-500 hover:text-stone-300`;
+  return `${STAGE_HEADING} text-ink-muted/80 hover:text-ink-muted`;
 }
 
 function lessonClassName(
   node: Extract<PathMapNode, { kind: 'video' }>
 ): string {
   const selected = node.selected
-    ? 'border-amber-200/55 bg-amber-300/18 text-amber-50 shadow-[0_0_0_1px_rgba(251,191,36,0.14)]'
+    ? 'border-accent/55 bg-accent-soft text-ink shadow-[0_18px_40px_-28px_oklch(0.35_0.04_255_/_0.4)]'
     : node.recommended
-      ? 'border-amber-200/40 bg-amber-300/12 text-amber-50'
-      : 'border-white/10 bg-[#12120f] text-stone-100 hover:border-amber-200/30 hover:text-amber-50';
-  const practiced = node.practiced ? 'ring-1 ring-emerald-300/30' : '';
-  const finished = node.watchedCompleted ? 'border-emerald-400/35' : '';
+      ? 'border-accent/40 bg-accent-soft/80 text-ink'
+      : 'border-line bg-white text-ink hover:border-accent/35';
+  const practiced = node.practiced ? 'ring-1 ring-success/35' : '';
+  const finished = node.watchedCompleted ? 'border-success/40' : '';
   return `${LESSON_BASE} ${selected} ${practiced} ${finished}`;
 }
 
 function FinishedCheck({ label = 'Finished' }: { label?: string }) {
   return (
     <span
-      className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-400"
+      className="inline-flex shrink-0 items-center gap-1 text-[10px] font-semibold tracking-[0.04em] text-success"
       aria-label={label}
       title={label}
     >
@@ -82,12 +82,12 @@ function FinishedCheck({ label = 'Finished' }: { label?: string }) {
 
 function bandClassName(band: PathMapStageBand): string {
   if (band.isCurrent) {
-    return 'absolute rounded-2xl border border-amber-200/15 bg-amber-300/[0.04]';
+    return 'absolute rounded-xl border border-accent/20 bg-accent-soft/50';
   }
   if (band.completed) {
-    return 'absolute rounded-2xl border border-white/[0.04] bg-white/[0.02]';
+    return 'absolute rounded-xl border border-line/80 bg-paper-2/40';
   }
-  return 'absolute rounded-2xl border border-white/[0.03] bg-white/[0.015]';
+  return 'absolute rounded-xl border border-line/60 bg-transparent';
 }
 
 function LessonAction({
@@ -141,24 +141,24 @@ function StageDetailsPanel({
       role="region"
       aria-label={`${stage.label} details`}
       hidden={!expanded}
-      className="mt-3 rounded-2xl border border-white/10 bg-[#0c0c0a]/95 px-4 py-3 text-sm text-stone-200"
+      className="mt-3 rounded-lg border border-line bg-white/80 px-4 py-3 text-sm text-ink"
     >
-      <p className="text-stone-300 leading-relaxed break-words">
+      <p className="leading-relaxed break-words text-ink-muted">
         {stage.objective}
       </p>
-      <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-stone-500">
+      <p className="mt-2 text-[11px] font-semibold tracking-[0.04em] text-ink-muted">
         Practiced {stage.practicedCount} of {stage.lessonCount}
         {stage.completed ? ' · Completed' : ''}
         {stage.isCurrent ? ' · Current stage' : ''}
       </p>
       <ul className="mt-3 space-y-2">
         {stage.lessons.map((lesson) => {
-          const lessonClass = `${FOCUS_RING} flex w-full items-start justify-between gap-3 rounded-xl border px-3 py-2 text-left ${
+          const lessonClass = `${FOCUS_RING} flex w-full items-start justify-between gap-3 rounded-lg border px-3 py-2 text-left ${
             lesson.selected || lesson.recommended
-              ? 'border-amber-200/40 bg-amber-300/10 text-amber-50'
-              : 'border-white/8 bg-white/[0.03] text-stone-100 hover:border-amber-200/25'
-          } ${lesson.practiced ? 'ring-1 ring-emerald-300/25' : ''} ${
-            lesson.watchedCompleted ? 'border-emerald-400/35' : ''
+              ? 'border-accent/40 bg-accent-soft text-ink'
+              : 'border-line bg-paper text-ink hover:border-accent/30'
+          } ${lesson.practiced ? 'ring-1 ring-success/25' : ''} ${
+            lesson.watchedCompleted ? 'border-success/40' : ''
           }`;
           const meta = [
             lesson.recommended ? 'Recommended next' : null,
@@ -187,7 +187,7 @@ function StageDetailsPanel({
                     <span className="min-w-0">{lesson.label}</span>
                   </span>
                   {meta ? (
-                    <span className="shrink-0 text-xs text-amber-100/70">
+                    <span className="shrink-0 text-xs text-ink-muted">
                       {meta}
                     </span>
                   ) : null}
@@ -208,7 +208,7 @@ function StageDetailsPanel({
                   <span className="min-w-0">{lesson.label}</span>
                 </span>
                 {meta ? (
-                  <span className="shrink-0 text-xs text-amber-100/70">
+                  <span className="shrink-0 text-xs text-ink-muted">
                     {meta}
                   </span>
                 ) : null}
@@ -226,7 +226,7 @@ function StageDetailsPanel({
             pathVideoId={stage.primaryAction.pathVideoId}
             youtubeVideoId={stage.primaryAction.youtubeVideoId}
             onVideoSelect={onVideoSelect}
-            className={`${FOCUS_RING} inline-flex rounded-full border border-amber-200/35 bg-amber-300/15 px-4 py-2 text-sm font-medium text-amber-50 hover:bg-amber-300/25`}
+            className={`${FOCUS_RING} inline-flex rounded-md bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink/90`}
           />
         </div>
       ) : null}
@@ -288,7 +288,7 @@ function MapCanvas({
               y1={connector.y1}
               x2={connector.x2}
               y2={connector.y2}
-              stroke="rgba(245, 158, 11, 0.28)"
+              stroke="oklch(0.48 0.09 235 / 0.35)"
               strokeWidth={PATH_MAP_CONNECTOR_STROKE}
               strokeLinecap="round"
             />
@@ -319,7 +319,7 @@ function MapCanvas({
                 style={style}
                 onClick={() => onToggleStage(node.stageId)}
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] shrink-0">
+                <span className="shrink-0 text-[10px] font-semibold tracking-[0.04em]">
                   {node.position + 1}
                   {node.completed ? ' · ✓' : ''}
                   {node.isCurrent ? ' · now' : ''}
@@ -357,7 +357,7 @@ function MapCanvas({
                   {node.watchedCompleted ? <FinishedCheck /> : null}
                   <span className="min-w-0">{node.label}</span>
                 </span>
-                <span className="mt-1 block truncate text-xs text-stone-500">
+                <span className="mt-1 block truncate text-xs text-ink-muted">
                   {node.channelTitle || 'YouTube'}
                   {meta ? ` · ${meta}` : ''}
                 </span>
@@ -377,7 +377,7 @@ function MapCanvas({
                 {node.watchedCompleted ? <FinishedCheck /> : null}
                 <span className="min-w-0">{node.label}</span>
               </span>
-              <span className="mt-1 block truncate text-xs text-stone-500">
+              <span className="mt-1 block truncate text-xs text-ink-muted">
                 {node.channelTitle || 'YouTube'}
                 {meta ? ` · ${meta}` : ''}
               </span>
@@ -411,7 +411,7 @@ function OrderedListView({
 
   return (
     <div>
-      <h3 className="text-sm font-medium text-stone-300">{heading}</h3>
+      <h3 className="text-sm font-medium text-ink">{heading}</h3>
       <ol className="mt-3 space-y-2" aria-label={heading}>
         {presentation.orderedItems
           .filter((item) => item.kind !== 'video')
@@ -420,9 +420,9 @@ function OrderedListView({
               return (
                 <li
                   key={item.id}
-                  className="rounded-xl border border-amber-200/20 bg-amber-300/10 px-3 py-2 text-sm text-amber-50"
+                  className="rounded-lg border border-accent/25 bg-accent-soft px-3 py-2 text-sm text-ink"
                 >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-amber-100/70">
+                  <span className="text-[10px] font-semibold tracking-[0.04em] text-ink-muted">
                     Goal
                   </span>
                   <span className="mt-1 block break-words font-medium">
@@ -443,15 +443,15 @@ function OrderedListView({
                   aria-expanded={expanded}
                   aria-controls={item.detailsId}
                   onClick={() => onToggleStage(item.stageId)}
-                  className={`${FOCUS_RING} w-full rounded-xl border px-3 py-2 text-left text-sm ${
+                  className={`${FOCUS_RING} w-full rounded-lg border px-3 py-2 text-left text-sm ${
                     item.isCurrent
-                      ? 'border-amber-200/40 bg-amber-300/15 text-amber-50'
+                      ? 'border-accent/40 bg-accent-soft text-ink'
                       : item.selected
-                        ? 'border-amber-200/35 bg-amber-300/10 text-amber-50'
-                        : 'border-white/10 bg-[#10100d]/90 text-stone-100'
+                        ? 'border-accent/30 bg-accent-soft/70 text-ink'
+                        : 'border-line bg-white text-ink'
                   }`}
                 >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-amber-100/60">
+                  <span className="text-[10px] font-semibold tracking-[0.04em] text-ink-muted">
                     Stage {item.position + 1}
                     {item.completed ? ' · completed' : ''}
                     {item.isCurrent ? ' · current' : ''}
@@ -459,7 +459,7 @@ function OrderedListView({
                   <span className="mt-1 block break-words font-medium">
                     {item.label}
                   </span>
-                  <span className="mt-1 block text-xs text-stone-500">
+                  <span className="mt-1 block text-xs text-ink-muted">
                     Practiced {item.practicedCount} of {item.lessonCount}
                   </span>
                 </button>
@@ -572,13 +572,13 @@ export default function PathMap({
       data-path-map-expanded-stage={expandedStageId || undefined}
     >
       {showMap && (
-        <div className="overflow-x-auto overscroll-x-contain rounded-[1.5rem] border border-white/10 bg-[#10100d]/90 p-3 sm:p-5 [scrollbar-gutter:stable]">
+        <div className="overflow-x-auto overscroll-x-contain rounded-xl border border-line bg-white/70 p-3 sm:p-5 [scrollbar-gutter:stable]">
           <header className="mb-4 max-w-3xl">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-amber-100/55">
+            <p className="text-[10px] font-semibold tracking-[0.04em] text-ink-muted">
               Path goal
             </p>
             <p
-              className="mt-1 text-sm leading-relaxed text-stone-400 break-words"
+              className="mt-1 text-sm leading-relaxed text-ink-muted break-words"
               aria-label={presentation.goalAriaLabel}
             >
               {presentation.goalContext}

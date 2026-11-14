@@ -36,6 +36,7 @@
     "eslint-config-next": "15.4.10",
     "husky": "^9.1.7",
     "lint-staged": "^16.1.5",
+    "playwright": "^1.65.1",
     "prettier": "^3.6.2",
     "supabase": "^2.120.0",
     "tailwindcss": "^4",
