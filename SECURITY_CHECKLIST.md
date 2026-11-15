@@ -89,7 +89,7 @@ After changing them, **redeploy** Preview/Production so the new values are picke
 | `RESEARCH_MODEL_API_KEY` | Recommended | Preferred API key for path research / suggestions |
 | `OPENAI_API_KEY` | Fallback | Used only when `RESEARCH_MODEL_API_KEY` is unset **and** `RESEARCH_MODEL_PROVIDER` is `openai` (default) |
 | `RESEARCH_MODEL_PROVIDER` | Optional | Default `openai` |
-| `RESEARCH_MODEL_NAME` | Optional | Default `gpt-4o-mini` |
+| `RESEARCH_MODEL_NAME` | Optional | Default `gpt-6-luna` |
 | `RESEARCH_MODEL_BASE_URL` | Optional | Preferred base URL; default `https://api.openai.com/v1` |
 | `OPENAI_BASE_URL` | Optional | Fallback base URL only when `RESEARCH_MODEL_BASE_URL` is unset and provider is `openai` |
 
@@ -100,7 +100,7 @@ RESEARCH_MODEL_API_KEY=
 # or, for provider=openai only:
 # OPENAI_API_KEY=
 RESEARCH_MODEL_PROVIDER=openai
-RESEARCH_MODEL_NAME=gpt-4o-mini
+RESEARCH_MODEL_NAME=gpt-6-luna
 RESEARCH_MODEL_BASE_URL=https://api.openai.com/v1
 ```
 

@@ -17,6 +17,7 @@ This is the canonical list of unfinished, deferred, and deliberately pending Sav
 
 ## UX and quality follow-ups
 
+- [ ] Run an authenticated production learning-path research smoke check with `gpt-6-luna`; local verification covers request compatibility, planning, and selection with mocked API responses. Vercel CLI credentials expired during the switch, so live model access remains to be checked.
 - [ ] Complete the remaining full-duration YouTube playback and playback-reset regression checks recorded in [`docs/ux-audit-2026-10-10.md`](docs/ux-audit-2026-10-10.md).
 - [ ] Expand route and end-to-end learning-flow coverage.
 - [ ] Improve research observability beyond YouTube adapter classification (model/provider phases, job timeline UX). YouTube status/reason allowlisting and typed public messages shipped 2026-10-17; production root cause for recurring search failures remains unverified until read-only Vercel logs are available (local CLI was logged out; `VERCEL_TOKEN` exists only as a GitHub Actions secret and was not used).

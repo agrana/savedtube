@@ -5,7 +5,6 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   RESEARCH_MODEL_DEFAULT_BASE_URL,
-  RESEARCH_MODEL_DEFAULT_NAME,
   RESEARCH_MODEL_DEFAULT_PROVIDER,
   researchModelNotConfiguredMessage,
   resolveResearchModelConfig,
@@ -17,7 +16,7 @@ describe('resolveResearchModelConfig', () => {
   it('defaults provider, model, and base URL when unset', () => {
     const resolved = resolveResearchModelConfig({});
     assert.equal(resolved.modelProvider, RESEARCH_MODEL_DEFAULT_PROVIDER);
-    assert.equal(resolved.modelName, RESEARCH_MODEL_DEFAULT_NAME);
+    assert.equal(resolved.modelName, 'gpt-6-luna');
     assert.equal(resolved.modelBaseUrl, RESEARCH_MODEL_DEFAULT_BASE_URL);
     assert.equal(resolved.modelApiKey, null);
     assert.equal(resolved.apiKeySource, null);

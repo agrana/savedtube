@@ -2,6 +2,12 @@
 
 This file records user-visible product changes and meaningful engineering changes. Each completed feature slice gets an entry when it is delivered. Deferred ideas and unfinished work belong in [`backlog.md`](backlog.md).
 
+## 2026-11-15
+
+### Changed
+
+- Switched the default learning-path research model from OpenAI `gpt-4o-mini` to `gpt-6-luna`. Shared model-backed helpers use the same default. Luna requests omit the unsupported temperature parameter; explicit provider and model overrides remain available.
+
 ## 2026-11-14
 
 ### Changed

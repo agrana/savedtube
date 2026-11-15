@@ -5,7 +5,7 @@
  */
 
 export const RESEARCH_MODEL_DEFAULT_PROVIDER = 'openai';
-export const RESEARCH_MODEL_DEFAULT_NAME = 'gpt-4o-mini';
+export const RESEARCH_MODEL_DEFAULT_NAME = 'gpt-6-luna';
 export const RESEARCH_MODEL_DEFAULT_BASE_URL = 'https://api.openai.com/v1';
 
 export type ResearchModelEnv = {

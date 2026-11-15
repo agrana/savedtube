@@ -138,7 +138,11 @@ async function chatJsonCompletion(args: {
         },
         body: JSON.stringify({
           model: args.config.model,
-          temperature: 0.2,
+          // Luna uses reasoning by default, which does not accept temperature.
+          ...(args.config.provider === 'openai' &&
+          /^gpt-6-luna(?:-|$)/.test(args.config.model)
+            ? {}
+            : { temperature: 0.2 }),
           response_format: { type: 'json_object' },
           messages: [
             { role: 'system', content: jsonSystemMessage },
