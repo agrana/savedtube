@@ -2,6 +2,8 @@
 
 A calm learning studio for guided YouTube paths, focused practice, and recall.
 
+Maintainers: see the [Runway migration candidate](docs/runway-migration-candidate.md) for the draft verification and release holds.
+
 ## Features
 
 - Google OAuth sign-in with YouTube Data API access (NextAuth.js)
