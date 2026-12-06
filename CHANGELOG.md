@@ -2,6 +2,12 @@
 
 This file records user-visible product changes and meaningful engineering changes. Each completed feature slice gets an entry when it is delivered. Deferred ideas and unfinished work belong in [`backlog.md`](backlog.md).
 
+## 2026-12-06
+
+### Added
+
+- A manual, encrypted `OPENAI_API_KEY`-only handoff to the Levels GitHub repository, with a dry-run-first local importer and [operator runbook](docs/levels-openai-handoff.md).
+
 ## 2026-11-15
 
 ### Changed

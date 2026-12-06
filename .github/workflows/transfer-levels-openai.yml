@@ -1,0 +1,53 @@
+name: Encrypt SavedTube OpenAI key for Levels
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_destination:
+        description: 'Confirm the reviewed Levels repository ID (1484696942)'
+        type: string
+        required: true
+      source_sha:
+        description: 'Full reviewed SavedTube main commit SHA'
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: levels-openai-handoff
+  cancel-in-progress: false
+jobs:
+  encrypt:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository_id == '1039424502' &&
+      github.event.repository.owner.id == 4308399 &&
+      github.event.repository.default_branch == 'main' &&
+      github.ref == 'refs/heads/main' &&
+      github.sha == inputs.source_sha &&
+      inputs.confirm_destination == '1484696942'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned crypto dependencies before secret access
+        run: |
+          python3 -m venv "$RUNNER_TEMP/levels-handoff-venv"
+          "$RUNNER_TEMP/levels-handoff-venv/bin/python" -m pip install --only-binary=:all: --require-hashes -r scripts/requirements-levels-handoff.txt
+      - name: Seal OPENAI_API_KEY to the reviewed Levels public key
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          HANDOFF_OWNER_ID: ${{ github.event.repository.owner.id }}
+          CONFIRM_DESTINATION: ${{ inputs.confirm_destination }}
+          REVIEWED_SHA: ${{ inputs.source_sha }}
+        run: '"$RUNNER_TEMP/levels-handoff-venv/bin/python" -I scripts/transfer-levels-openai.py export'
+      - name: Upload ciphertext only
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          archive: true
+          name: levels-openai-encrypted-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/levels-openai-handoff/bundle.json
+          if-no-files-found: error
+          overwrite: false
+          retention-days: 1
