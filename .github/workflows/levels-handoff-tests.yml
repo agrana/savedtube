@@ -1,0 +1,25 @@
+name: Levels handoff tests
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/*levels*.yml'
+      - 'scripts/transfer-levels-openai.py'
+      - 'scripts/requirements-levels-handoff.txt'
+      - 'tests/test_levels_handoff.py'
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run offline handoff fixtures
+        run: |
+          python3 -m venv "$RUNNER_TEMP/levels-handoff-test-venv"
+          py="$RUNNER_TEMP/levels-handoff-test-venv/bin/python"
+          "$py" -m pip install --only-binary=:all: --require-hashes -r scripts/requirements-levels-handoff.txt
+          "$py" -B -m unittest discover -s tests -p test_levels_handoff.py -v

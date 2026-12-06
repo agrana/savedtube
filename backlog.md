@@ -15,6 +15,10 @@ This is the canonical list of unfinished, deferred, and deliberately pending Sav
 - [ ] Evaluate Media Session support for lock-screen play/pause, seek, and track controls. This is intentionally deferred; the current YouTube iframe remains unchanged.
 - [ ] Investigate a product-safe background-listening experience only if the media delivery and platform-policy constraints support it.
 
+## Operations follow-ups
+
+- [ ] After separate approval, run the [manual Levels OpenAI handoff](docs/levels-openai-handoff.md) and verify destination metadata. Live dispatch and apply are not part of the implementation PR.
+
 ## UX and quality follow-ups
 
 - [ ] Run an authenticated production learning-path research smoke check with `gpt-6-luna`; local verification covers request compatibility, planning, and selection with mocked API responses. Vercel CLI credentials expired during the switch, so live model access remains to be checked.
